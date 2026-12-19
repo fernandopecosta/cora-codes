@@ -123,22 +123,22 @@ export function StarterRecipesPanel({
 
       {category === "skills" ? (
         catalog.skills.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-border bg-card/50 p-4 text-xs text-muted-foreground">
+          <div className="ethereal-card rounded-2xl border border-dashed border-border/80 p-4 text-xs text-muted-foreground">
             <T>
               No company skills found yet. Add skills under <code>cora/skills/</code> or set{" "}
               <code>CORA_SKILLS_REPO_URL</code> to sync a team repository.
             </T>
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             {catalog.skills.map((skill) => (
               <button
                 key={skill.id}
                 type="button"
                 onClick={() => handleSelectSkill(skill)}
-                className="group flex cursor-pointer items-start gap-3 rounded-xl border border-border bg-card p-3 text-left transition-colors hover:bg-accent/50 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                className="ethereal-card group flex cursor-pointer items-start gap-3 rounded-2xl border border-border/75 p-3.5 text-left transition-all duration-200 hover:border-primary/35 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
               >
-                <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-lg bg-muted text-primary transition-colors group-hover:bg-background">
+                <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary/15">
                   <BookOpenIcon aria-hidden className="size-4" />
                 </span>
                 <span className="flex min-w-0 flex-1 flex-col gap-0.5">
@@ -146,7 +146,7 @@ export function StarterRecipesPanel({
                     <span className="truncate font-mono text-sm font-medium text-foreground">
                       {skill.name}
                     </span>
-                    <span className="shrink-0 rounded-full bg-muted px-1.5 py-0.5 text-3xs text-muted-foreground">
+                    <span className="shrink-0 rounded-full bg-muted/90 px-1.5 py-0.5 text-3xs text-muted-foreground">
                       {skill.source === "synced"
                         ? gt`Synced`
                         : skill.source === "override"
@@ -165,7 +165,7 @@ export function StarterRecipesPanel({
           </div>
         )
       ) : (
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
           {visibleRecipes.map((recipe) => {
             const Icon = recipe.icon;
             return (
@@ -173,9 +173,9 @@ export function StarterRecipesPanel({
                 key={recipe.id}
                 type="button"
                 onClick={() => handleSelectRecipe(recipe)}
-                className="group flex cursor-pointer items-start gap-3 rounded-xl border border-border bg-card p-3 text-left transition-colors hover:bg-accent/50 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                className="ethereal-card group flex cursor-pointer items-start gap-3 rounded-2xl border border-border/75 p-3.5 text-left transition-all duration-200 hover:border-primary/35 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
               >
-                <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-lg bg-muted text-primary transition-colors group-hover:bg-background">
+                <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary/15">
                   <Icon aria-hidden className="size-4" />
                 </span>
                 <span className="flex min-w-0 flex-1 flex-col gap-0.5">

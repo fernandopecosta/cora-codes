@@ -4341,6 +4341,13 @@ export default function ChatView(props: ChatViewProps) {
               )}
             </div>
 
+            {isDraftHeroState ? (
+              <div
+                aria-hidden
+                className="ethereal-hero-aura pointer-events-none absolute inset-0 z-0"
+              />
+            ) : null}
+
             <div
               {...workspaceAreaProps(
                 "composer",

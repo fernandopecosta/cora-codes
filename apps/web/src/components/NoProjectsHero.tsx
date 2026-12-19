@@ -7,6 +7,7 @@ import { openCommandPalette } from "../commandPaletteBus";
 import { isElectron } from "../env";
 import { useScratchProject } from "../hooks/useScratchProject";
 import { usePrimaryEnvironmentId } from "../state/environments";
+import { CoraEmblem } from "./CoraWordmark";
 import { Button } from "./ui/button";
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "./ui/empty";
 import { SidebarInset } from "./ui/sidebar";
@@ -26,12 +27,16 @@ export function NoProjectsHero() {
       role="main"
       className="h-dvh min-h-0 overflow-hidden overscroll-y-none"
     >
-      <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-x-hidden bg-background">
+      <div className="relative flex min-h-0 min-w-0 flex-1 flex-col overflow-x-hidden bg-background">
+        <div aria-hidden className="ethereal-hero-aura pointer-events-none absolute inset-0 z-0" />
         {/* The desktop window only moves where CSS opts in, so keep a titlebar strip. */}
         {isElectron ? <WorkspacePageHeader electron /> : null}
-        <Empty size="hero" className="flex-1">
+        <Empty size="hero" className="relative z-10 flex-1">
           <div className="w-full max-w-lg px-8 py-12">
             <EmptyHeader className="max-w-none">
+              <div className="mb-5 flex justify-center">
+                <CoraEmblem aria-hidden className="ethereal-emblem-halo size-14 rounded-2xl" />
+              </div>
               <EmptyTitle>
                 <T>Build software and marketing apps with Cora Codes</T>
               </EmptyTitle>

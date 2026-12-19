@@ -49,14 +49,14 @@ export const CANVAS_TEMPLATES: ReadonlyArray<CanvasTemplateDefinition> = [
   },
 ];
 
-// Cora brand strokes and soft warm fills so starter diagrams match the workspace palette.
-const STROKE_GRAFITE = "#3A302B";
-const STROKE_AZUL = "#2C4652";
-const STROKE_CARVALHO = "#8F653E";
-const FILL_AREIA = "#F1EAE2";
-const FILL_AZUL_SOFT = "#DCE5E9";
-const FILL_CARVALHO_SOFT = "#EFE2D3";
-const FILL_CREME = "#FBF8F3";
+// Cora Ethereal brand strokes and soft warm fills so starter diagrams match the workspace palette.
+const STROKE_GRAFITE = "#26211B";
+const STROKE_AZUL = "#4D5E36";
+const STROKE_CARVALHO = "#A86230";
+const FILL_AREIA = "#F3ECE0";
+const FILL_AZUL_SOFT = "#E5ECE0";
+const FILL_CARVALHO_SOFT = "#F6E7D8";
+const FILL_CREME = "#FFFDF9";
 
 // System sans-serif guarantees accurate first-frame metrics without webfont clipping races.
 const TEMPLATE_FONT_FAMILY = FONT_FAMILY.Helvetica;

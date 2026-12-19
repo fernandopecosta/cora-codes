@@ -100,15 +100,17 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
   --appearance-contrast-base: 100%;
   --appearance-contrast-boost: 0%;
   --appearance-contrast-border-boost: 0%;
-  --appearance-contrast-target: #3a302b;
-  --app-scrollbar-thumb: #d1c4b6;
-  --app-scrollbar-thumb-hover: #b98a5e;
-  /* Cora Codes brand primitives */
-  --cora-off-white: #f7f2ea;
-  --cora-areia: #f1eae2;
-  --cora-grafite: #3a302b;
-  --cora-azul-montanha: #2c4652;
-  --cora-carvalho: #b98a5e;
+  --appearance-contrast-target: #26211b;
+  --app-scrollbar-thumb: #d6c8b4;
+  --app-scrollbar-thumb-hover: #c2763e;
+  /* Cora Codes Ethereal brand primitives */
+  --cora-parchment: #faf6ee;
+  --cora-linen: #f3ece0;
+  --cora-umber: #26211b;
+  --cora-moss: #4d5e36;
+  --cora-amber: #c2763e;
+  --cora-pollen: #d9a74a;
+  --cora-blush: #d7b5a5;
   /*
    * Compact UI geometry. Keep these values semantic so sidebar, palette,
    * tooltip, and toolbar controls cannot quietly drift apart.
@@ -130,9 +132,9 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
      previewMiniPlayerLayout.ts), then dialogs and popovers (50 and up), including the
      thread details card when it opens as a popover and the composer suggestion menu. */
   --z-sheet: 46;
-  --glass-blur: 12px;
-  --glass-opacity: 80%;
-  --glass-saturation: 1.14;
+  --glass-blur: 18px;
+  --glass-opacity: 76%;
+  --glass-saturation: 1.24;
   --desktop-window-right-resize-inset: 0px;
   --workspace-topbar-height: 52px;
   --workspace-controls-top: 0px;
@@ -163,12 +165,13 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
   }
 
   @variant dark {
-    --appearance-contrast-target: #f7f2ea;
-    /* Keeps the idle thumb above 3:1 (WCAG 1.4.11) on #221c19 warm grafite. */
-    --app-scrollbar-thumb: rgb(247 242 234 / 32%);
-    --app-scrollbar-thumb-hover: rgb(185 138 94 / 65%);
-    --glass-blur: 16px;
-    --glass-saturation: 1.08;
+    --appearance-contrast-target: #f7f1e5;
+    /* Keeps the idle thumb above 3:1 (WCAG 1.4.11) on #161410 deep twilight umber. */
+    --app-scrollbar-thumb: rgb(247 241 229 / 28%);
+    --app-scrollbar-thumb-hover: rgb(212 149 90 / 68%);
+    --glass-blur: 20px;
+    --glass-opacity: 74%;
+    --glass-saturation: 1.18;
   }
 }
 
@@ -214,10 +217,10 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
   --inset-shadow-control-highlight: 0 1px rgb(255 255 255 / 16%);
   --inset-shadow-control-pressed: 0 1px rgb(0 0 0 / 8%);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
-  /* The composer's elevation: a soft drop pulled in under the surface, shared
+  /* The composer's elevation: a soft atmospheric lift pulled in under the surface, shared
      by the composer, its context strip and attached banners. */
-  --shadow-composer: 0 1px 2px rgb(0 0 0 / 5%);
-  --shadow-composer-dark: 0 14px 32px -18px rgb(0 0 0 / 75%);
+  --shadow-composer: 0 8px 28px -12px rgb(38 33 27 / 12%), 0 1px 2px rgb(38 33 27 / 5%);
+  --shadow-composer-dark: inset 0 1px rgb(251 247 238 / 5%), 0 18px 42px -18px rgb(0 0 0 / 82%);
   /* Overlap the lower toolbar backdrop by one pixel to cover the composer seam. */
   --spacing-composer-seam: calc(var(--spacing) * 4 - 1px);
   /* Dark-mode shade where an attached surface meets the composer: 10px of
@@ -521,7 +524,9 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
     color-mix(in srgb, var(--contrast-foreground) 10%, transparent),
     var(--foreground) var(--appearance-contrast-border-boost)
   );
-  box-shadow: 0 24px 64px -24px rgb(0 0 0 / 65%);
+  box-shadow:
+    inset 0 1px rgb(255 253 249 / 60%),
+    0 24px 64px -24px rgb(38 33 27 / 24%);
 
   @variant dark {
     border-color: color-mix(
@@ -530,12 +535,75 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
       var(--foreground) var(--appearance-contrast-border-boost)
     );
     box-shadow:
-      inset 0 1px rgb(255 255 255 / 4%),
-      0 24px 72px -20px rgb(0 0 0 / 90%);
+      inset 0 1px rgb(251 247 238 / 7%),
+      0 24px 72px -20px rgb(0 0 0 / 88%);
   }
 
   @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
     background: var(--popover) !important;
+  }
+}
+
+/* Static multi-radial botanical light wash for draft/home hero surfaces (zero repaints). */
+@utility ethereal-hero-aura {
+  background-image:
+    radial-gradient(56% 48% at 24% 24%, rgb(194 118 62 / 11%), transparent 72%),
+    radial-gradient(52% 46% at 78% 26%, rgb(77 94 54 / 10%), transparent 70%),
+    radial-gradient(46% 42% at 50% 34%, rgb(217 167 74 / 9%), transparent 68%),
+    radial-gradient(48% 40% at 72% 76%, rgb(215 181 165 / 9%), transparent 72%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 100%);
+
+  @variant dark {
+    background-image:
+      radial-gradient(56% 48% at 24% 24%, rgb(212 149 90 / 12%), transparent 72%),
+      radial-gradient(52% 46% at 78% 26%, rgb(134 155 101 / 10%), transparent 70%),
+      radial-gradient(46% 42% at 50% 34%, rgb(227 186 102 / 6%), transparent 68%),
+      radial-gradient(48% 40% at 72% 76%, rgb(200 155 139 / 6%), transparent 72%);
+  }
+}
+
+@utility ethereal-emblem-halo {
+  box-shadow:
+    0 12px 28px -10px rgb(77 94 54 / 28%),
+    0 4px 12px -4px rgb(194 118 62 / 22%),
+    0 0 0 1px rgb(251 247 238 / 45%);
+
+  @variant dark {
+    box-shadow:
+      0 14px 32px -10px rgb(212 149 90 / 32%),
+      0 6px 16px -6px rgb(0 0 0 / 65%),
+      0 0 0 1px rgb(251 247 238 / 16%);
+  }
+}
+
+@utility ethereal-card {
+  background: color-mix(in srgb, var(--card) 82%, transparent);
+  -webkit-backdrop-filter: blur(10px) saturate(1.12);
+  backdrop-filter: blur(10px) saturate(1.12);
+  box-shadow:
+    inset 0 1px rgb(255 253 249 / 65%),
+    0 2px 10px -6px rgb(38 33 27 / 10%);
+
+  &:hover {
+    background: color-mix(in srgb, var(--card) 96%, var(--accent));
+    box-shadow:
+      inset 0 1px rgb(255 253 249 / 80%),
+      0 10px 24px -14px rgb(38 33 27 / 18%);
+  }
+
+  @variant dark {
+    background: color-mix(in srgb, var(--card) 78%, transparent);
+    box-shadow:
+      inset 0 1px rgb(251 247 238 / 6%),
+      0 4px 14px -8px rgb(0 0 0 / 55%);
+
+    &:hover {
+      background: color-mix(in srgb, var(--surface-raised) 88%, transparent);
+      box-shadow:
+        inset 0 1px rgb(251 247 238 / 10%),
+        0 12px 28px -14px rgb(0 0 0 / 75%);
+    }
   }
 }
 
@@ -786,37 +854,37 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
     background-color: color-mix(in oklab, var(--primary) 45%, transparent);
   }
   :root {
-    /* Cora Codes default artwork palettes (azul-montanha and carvalho accents).
+    /* Cora Codes Ethereal default artwork palettes (moss olive, amber terracotta, pollen gold).
        Built-in themes override them with their own pigments in the components layer. */
-    --stage-art-top: #5b879b;
-    --stage-art-mid: #3a5d6d;
-    --stage-art-bottom: #2c4652;
-    --stage-art-highlight: #f7f2ea;
-    --stage-art-secondary: #8db0bf;
-    --stage-art-tertiary: #b98a5e;
-    --stage-art-line: #f1eae2;
-    --stage-art-celeste-highlight: #f7f2ea;
-    --stage-art-celeste-secondary: #8db0bf;
-    --stage-art-violet-highlight: #ecd5b6;
-    --stage-art-grid-line: #f1eae2;
-    --stage-night-base-top: #3a302b;
-    --stage-night-base-mid: #2b2420;
-    --stage-night-base-bottom: #221c19;
+    --stage-art-top: #7b8d59;
+    --stage-art-mid: #4d5e36;
+    --stage-art-bottom: #2f3a21;
+    --stage-art-highlight: #faf6ee;
+    --stage-art-secondary: #d7b5a5;
+    --stage-art-tertiary: #c2763e;
+    --stage-art-line: #f3ece0;
+    --stage-art-celeste-highlight: #faf6ee;
+    --stage-art-celeste-secondary: #d9a74a;
+    --stage-art-violet-highlight: #f0d9a8;
+    --stage-art-grid-line: #f3ece0;
+    --stage-night-base-top: #2b2419;
+    --stage-night-base-mid: #201c16;
+    --stage-night-base-bottom: #161410;
     --stage-night-top: var(--stage-night-base-top);
     --stage-night-mid: var(--stage-night-base-mid);
     --stage-night-bottom: var(--stage-night-base-bottom);
-    --stage-night-highlight: #7ca8bc;
-    --stage-night-secondary: #5b879b;
-    --stage-night-tertiary: #b98a5e;
-    --stage-night-line: #f1eae2;
-    --stage-night-glow-highlight: #5b879b;
-    --stage-night-glow-secondary: #3a5d6d;
-    --stage-night-sparkle: #d4a16d;
+    --stage-night-highlight: #d4955a;
+    --stage-night-secondary: #869b65;
+    --stage-night-tertiary: #e3ba66;
+    --stage-night-line: #f7f1e5;
+    --stage-night-glow-highlight: #c2763e;
+    --stage-night-glow-secondary: #4d5e36;
+    --stage-night-sparkle: #e3ba66;
 
     @variant dark {
-      --stage-art-top: #467083;
-      --stage-art-mid: #32515f;
-      --stage-art-bottom: #22353f;
+      --stage-art-top: #5e7042;
+      --stage-art-mid: #3d4b29;
+      --stage-art-bottom: #212817;
     }
   }
 
@@ -1238,8 +1306,8 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
 
 :root {
   color-scheme: light;
-  --radius: 0.5rem;
-  --background: #f7f2ea;
+  --radius: 0.625rem;
+  --background: #faf6ee;
   --app-chrome-background: var(--background);
   --toolbar-background: var(--app-chrome-background);
   --toolbar-foreground: var(--foreground);
@@ -1247,179 +1315,179 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
   --toolbar-control: var(--card);
   --toolbar-control-foreground: var(--foreground);
   --toolbar-control-hover: var(--accent);
-  --surface-raised: #f1eae2;
-  --foreground: #3a302b;
-  --card: #fbf8f3;
-  --card-foreground: #3a302b;
-  --popover: #fdfbf7;
-  --popover-foreground: #3a302b;
-  --primary: #2c4652;
-  --primary-foreground: #f7f2ea;
-  --secondary: #f1eae2;
-  --secondary-foreground: #3a302b;
-  --muted: #f1eae2;
-  --muted-foreground: #685b52;
-  --placeholder: #776960;
-  --secondary-label: #685b52;
-  --icon-muted: #685b52;
-  /* Warm sand tone one step deeper than areia so user turns stand cleanly off the off-white canvas. */
-  --message-surface: #eae1d6;
+  --surface-raised: #f3ece0;
+  --foreground: #26211b;
+  --card: #fffdf9;
+  --card-foreground: #26211b;
+  --popover: #fffdfb;
+  --popover-foreground: #26211b;
+  --primary: #4d5e36;
+  --primary-foreground: #faf6ee;
+  --secondary: #f3ece0;
+  --secondary-foreground: #26211b;
+  --muted: #f3ece0;
+  --muted-foreground: #6b6054;
+  --placeholder: #7a6f62;
+  --secondary-label: #6b6054;
+  --icon-muted: #6b6054;
+  /* Warm linen-parchment step so user turns lift cleanly off the sunlit canvas. */
+  --message-surface: #efe7da;
   --message-foreground: var(--foreground);
   --message-action: var(--primary);
   --message-action-foreground: var(--primary-foreground);
-  --message-action-hover: #375664;
-  --accent: #eae1d6;
-  --accent-foreground: #3a302b;
-  --error: #c93b32;
-  --error-foreground: #9e251e;
+  --message-action-hover: #3d4c2a;
+  --accent: #efe7da;
+  --accent-foreground: #26211b;
+  --error: #c24136;
+  --error-foreground: #962920;
   --tool-error-icon: var(--error);
   --error-surface: color-mix(in srgb, var(--error) 8%, transparent);
   --destructive: var(--error);
-  --border: #dfd5c9;
-  --input: #d1c4b6;
-  --ring: #2c4652;
+  --border: #e4d9c8;
+  --input: #d6c8b4;
+  --ring: #4d5e36;
   --destructive-foreground: var(--error-foreground);
-  --info: #2c4652;
-  --info-foreground: #2c4652;
+  --info: #4d5e36;
+  --info-foreground: #3d4c2a;
   /* Read aloud: a soft wash on the block being read and a strong one on the spoken word. */
   --read-aloud-block: color-mix(in srgb, var(--info) 9%, transparent);
   --read-aloud-word: color-mix(in srgb, var(--info) 32%, transparent);
   /* Messages from a guest link, and the sidebar Request status. */
-  --guest: #b98a5e;
-  --guest-foreground: #805121;
-  --guest-surface: color-mix(in srgb, var(--guest) 16%, var(--message-surface));
-  --success: #3e7a5a;
-  --success-foreground: #295940;
-  --warning: #b98a5e;
-  --warning-foreground: #805121;
+  --guest: #c2763e;
+  --guest-foreground: #8a4c1e;
+  --guest-surface: color-mix(in srgb, var(--guest) 14%, var(--message-surface));
+  --success: #4d6e43;
+  --success-foreground: #334f2c;
+  --warning: #c2763e;
+  --warning-foreground: #8a4c1e;
   --warning-surface: color-mix(in srgb, var(--warning) 14%, transparent);
   --update: var(--primary);
   --update-foreground: var(--primary);
-  /* Keep every sidebar primitive on the warm areia surface hierarchy, including
+  /* Keep every sidebar primitive on the warm linen surface hierarchy, including
      portaled mobile sheets and settings navigation outside the app sidebar. */
-  --sidebar: #f1eae2;
+  --sidebar: #f3ece0;
   --sidebar-foreground: var(--foreground);
   --sidebar-muted-foreground: var(--muted-foreground);
-  --sidebar-control-surface: #e7ded3;
-  --sidebar-row-hover: #f7f2ea;
-  --sidebar-row-active: #fbf8f3;
-  --sidebar-row-selected: #fbf8f3;
+  --sidebar-control-surface: #eae0d0;
+  --sidebar-row-hover: #faf6ee;
+  --sidebar-row-active: #fffdf9;
+  --sidebar-row-selected: #fffdf9;
   --sidebar-border: var(--border);
   --sidebar-stage-fade: var(--sidebar);
-  --code-background: #fbf8f3;
+  --code-background: #fffdf9;
   --code-foreground: var(--foreground);
   --terminal-background: var(--background);
   --terminal-foreground: var(--foreground);
-  --terminal-cursor: #2c4652;
-  --terminal-selection-background: rgb(44 70 82 / 18%);
+  --terminal-cursor: #4d5e36;
+  --terminal-selection-background: rgb(77 94 54 / 18%);
 
   @variant dark {
     color-scheme: dark;
-    /* Warm grafite ladder (#221c19 -> #2b2420 -> #3a302b) paired with off-white text,
-       lifted azul-montanha actions, and carvalho highlights. */
-    --background: #221c19;
-    --surface-raised: #312924;
-    --foreground: #f7f2ea;
-    --card: #2b2420;
-    --card-foreground: #f7f2ea;
-    --popover: #3a302b;
-    --popover-foreground: #f7f2ea;
-    --primary: #467083;
-    --primary-foreground: #f7f2ea;
-    --secondary: #2f2723;
-    --secondary-foreground: #f7f2ea;
-    --muted: #2f2723;
-    --muted-foreground: #b0a398;
-    --placeholder: #9a8d82;
-    --secondary-label: #b0a398;
-    --icon-muted: #b0a398;
-    --accent: #362d28;
-    --accent-foreground: #f7f2ea;
-    /* A user turn sits cleanly above the composer surface on the warm grafite ladder. */
-    --message-surface: #342b26;
-    --message-action: #467083;
-    --message-action-foreground: #f7f2ea;
-    --message-action-hover: #3c6172;
-    --error: #e06057;
-    --error-foreground: #f28b82;
-    --tool-error-icon: #f28b82;
+    /* Twilight botanical umber ladder (#161410 -> #201c16 -> #27221b) paired with warm
+       ivory text, luminous amber actions, and sage moss highlights. */
+    --background: #161410;
+    --surface-raised: #27221b;
+    --foreground: #f7f1e5;
+    --card: #201c16;
+    --card-foreground: #f7f1e5;
+    --popover: #2e281f;
+    --popover-foreground: #f7f1e5;
+    --primary: #d4955a;
+    --primary-foreground: #161410;
+    --secondary: #242019;
+    --secondary-foreground: #f7f1e5;
+    --muted: #242019;
+    --muted-foreground: #aea393;
+    --placeholder: #958a7b;
+    --secondary-label: #aea393;
+    --icon-muted: #aea393;
+    --accent: #2a241c;
+    --accent-foreground: #f7f1e5;
+    /* A user turn sits cleanly above the composer surface on the twilight umber ladder. */
+    --message-surface: #26211a;
+    --message-action: #d4955a;
+    --message-action-foreground: #161410;
+    --message-action-hover: #e2a972;
+    --error: #df685b;
+    --error-foreground: #f4968c;
+    --tool-error-icon: #f4968c;
     --error-surface: color-mix(in srgb, var(--error) 16%, transparent);
-    --border: #3e342e;
-    --input: #4a3e37;
-    --ring: #5b879b;
-    --info: #5b879b;
-    --info-foreground: #89b4c7;
+    --border: #332c23;
+    --input: #42392e;
+    --ring: #d4955a;
+    --info: #869b65;
+    --info-foreground: #b2c693;
     --read-aloud-block: color-mix(in srgb, var(--info) 22%, transparent);
     --read-aloud-word: color-mix(in srgb, var(--info) 55%, transparent);
-    --guest: #b98a5e;
-    --guest-foreground: #e5b889;
-    --success: #5ea07c;
-    --success-foreground: #86c7a3;
-    --warning: #b98a5e;
-    --warning-foreground: #e5b889;
+    --guest: #d4955a;
+    --guest-foreground: #ecc194;
+    --success: #799e68;
+    --success-foreground: #a8c998;
+    --warning: #e3ba66;
+    --warning-foreground: #f2d28b;
     --warning-surface: color-mix(in srgb, var(--warning) 18%, transparent);
-    --update: #5b879b;
-    --update-foreground: #89b4c7;
-    --sidebar: #26201c;
-    --sidebar-foreground: #f7f2ea;
-    --sidebar-muted-foreground: #b0a398;
-    --sidebar-control-surface: #312924;
-    --sidebar-row-hover: #312924;
-    --sidebar-row-active: #3a302b;
-    --sidebar-row-selected: #342b26;
-    --sidebar-border: #3a302b;
-    --sidebar-stage-fade: #26201c;
-    --code-background: #28211d;
-    --code-foreground: #f7f2ea;
-    --terminal-cursor: #b98a5e;
-    --terminal-selection-background: rgb(91 135 155 / 28%);
+    --update: #869b65;
+    --update-foreground: #b2c693;
+    --sidebar: #1b1813;
+    --sidebar-foreground: #f7f1e5;
+    --sidebar-muted-foreground: #aea393;
+    --sidebar-control-surface: #27221b;
+    --sidebar-row-hover: #252019;
+    --sidebar-row-active: #2e281f;
+    --sidebar-row-selected: #2b251d;
+    --sidebar-border: #332c23;
+    --sidebar-stage-fade: #1b1813;
+    --code-background: #1d1914;
+    --code-foreground: #f7f1e5;
+    --terminal-cursor: #d4955a;
+    --terminal-selection-background: rgb(212 149 90 / 24%);
   }
 }
 
-/* Keep both sidebar implementations (default and legacy) on Cora's warm areia
-   hierarchy in light mode and warm grafite in dark mode. */
+/* Keep both sidebar implementations (default and legacy) on Cora's Ethereal
+   sunlit linen hierarchy in light mode and twilight canopy in dark mode. */
 [data-app-sidebar] {
-  --background: #f7f2ea;
-  --foreground: #3a302b;
-  --card: #fbf8f3;
-  --card-foreground: #3a302b;
-  --accent: #eae1d6;
-  --accent-foreground: #3a302b;
-  --muted: #f1eae2;
-  --muted-foreground: #685b52;
-  --border: #dfd5c9;
-  --input: #d1c4b6;
-  --sidebar: #f1eae2;
-  --sidebar-foreground: #3a302b;
-  --sidebar-muted-foreground: #685b52;
-  --sidebar-control-surface: #e7ded3;
-  --sidebar-row-hover: #f7f2ea;
-  --sidebar-row-active: #fbf8f3;
-  --sidebar-row-selected: #fbf8f3;
-  --sidebar-border: #dfd5c9;
+  --background: #faf6ee;
+  --foreground: #26211b;
+  --card: #fffdf9;
+  --card-foreground: #26211b;
+  --accent: #efe7da;
+  --accent-foreground: #26211b;
+  --muted: #f3ece0;
+  --muted-foreground: #6b6054;
+  --border: #e4d9c8;
+  --input: #d6c8b4;
+  --sidebar: #f3ece0;
+  --sidebar-foreground: #26211b;
+  --sidebar-muted-foreground: #6b6054;
+  --sidebar-control-surface: #eae0d0;
+  --sidebar-row-hover: #faf6ee;
+  --sidebar-row-active: #fffdf9;
+  --sidebar-row-selected: #fffdf9;
+  --sidebar-border: #e4d9c8;
   --sidebar-stage-fade: var(--sidebar);
 
   @variant dark {
-    --background: #221c19;
-    --foreground: #f7f2ea;
-    --card: #26201c;
+    --background: #161410;
+    --foreground: #f7f1e5;
+    --card: #1b1813;
     --card-foreground: var(--foreground);
-    --accent: #362d28;
-    --accent-foreground: #f7f2ea;
-    --muted: #2f2723;
-    --muted-foreground: #b0a398;
-    --border: #3a302b;
-    --input: #4a3e37;
+    --accent: #2a241c;
+    --accent-foreground: #f7f1e5;
+    --muted: #242019;
+    --muted-foreground: #aea393;
+    --border: #332c23;
+    --input: #42392e;
     --sidebar: var(--card);
     --sidebar-foreground: var(--foreground);
     --sidebar-muted-foreground: var(--muted-foreground);
-    --sidebar-control-surface: #312924;
-    --sidebar-row-hover: #312924;
-    --sidebar-row-active: #3a302b;
-    --sidebar-row-selected: #342b26;
+    --sidebar-control-surface: #27221b;
+    --sidebar-row-hover: #252019;
+    --sidebar-row-active: #2e281f;
+    --sidebar-row-selected: #2b251d;
     --sidebar-border: var(--border);
     --sidebar-stage-fade: var(--card);
-    --secondary-label: #a5988c;
+    --secondary-label: #a39787;
   }
 }
 

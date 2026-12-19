@@ -1,41 +1,18 @@
-import type { SVGProps } from "react";
+import type { ImgHTMLAttributes, SVGProps } from "react";
+
+import coraIconUrl from "~/assets/cora-icon.webp";
+
+export type CoraEmblemProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src">;
+
+export function CoraEmblem({ alt = "", ...props }: CoraEmblemProps) {
+  return <img {...props} alt={alt} decoding="async" draggable={false} src={coraIconUrl} />;
+}
 
 export function CoraWordmark(props: SVGProps<SVGSVGElement>) {
   return (
     <svg {...props} fill="none" viewBox="0 0 114 32" xmlns="http://www.w3.org/2000/svg">
-      <rect
-        fill="var(--primary, var(--cora-azul-montanha))"
-        height="29"
-        rx="7.2"
-        width="29"
-        x="1.5"
-        y="1.5"
-      />
-      <path
-        d="M11.6 15.3C12.6 10.3 17.3 8.4 21.4 9.6C23.4 10.2 24.3 11.8 23.6 13.2C23.0 14.3 21.2 14.4 19.6 13.4C17.5 12.0 14.5 12.0 12.5 14.9Z"
-        fill="var(--cora-carvalho)"
-      />
-      <path
-        d="M11.6 16.7C12.6 21.7 17.3 23.6 21.4 22.4C23.4 21.8 24.3 20.2 23.6 18.8C23.0 17.7 21.2 17.6 19.6 18.6C17.5 20.0 14.5 20.0 12.5 17.1Z"
-        fill="var(--cora-carvalho)"
-      />
-      <path
-        d="M14.8 10.8C16.8 10.4 19.0 11.3 20.4 12.9C18.7 12.3 16.6 11.9 14.8 10.8Z"
-        fill="var(--primary, var(--cora-azul-montanha))"
-      />
-      <path
-        d="M14.8 21.2C16.8 21.6 19.0 20.7 20.4 19.1C18.7 19.7 16.6 20.1 14.8 21.2Z"
-        fill="var(--primary, var(--cora-azul-montanha))"
-      />
-      <path
-        d="M9.1 20.0C6.5 15.5 8.1 8.9 13.8 7.1C17.6 5.9 22.0 7.2 24.0 10.1C24.7 11.3 24.5 13.0 23.3 13.9C22.1 14.8 20.8 14.5 19.7 13.7C18.1 12.5 15.3 12.0 13.3 13.8C14.6 11.8 17.5 11.4 20.0 12.9C21.2 13.7 22.7 13.8 23.2 12.8C23.8 11.7 23.1 10.2 21.1 9.5C17.5 8.3 13.8 10.0 12.0 13.7C10.4 15.8 9.6 18.0 9.1 20.0Z"
-        fill="var(--cora-off-white)"
-      />
-      <path
-        d="M15.4 9.7C11.4 12.5 11.0 18.5 14.4 21.3C16.7 23.1 20.2 23.4 22.5 21.8C23.6 21.1 23.9 19.7 23.1 18.9C22.3 18.2 20.9 18.5 19.8 19.5C18.2 20.7 15.7 20.9 13.8 19.3C15.5 20.0 17.7 19.8 19.3 18.6C20.6 17.6 22.4 17.3 23.6 18.3C24.7 19.2 24.7 21.3 23.4 22.8C20.8 25.3 15.8 25.9 12.0 23.8C8.5 21.8 7.5 17.2 9.3 13.6C10.7 11.1 13.1 10.2 15.4 9.7Z"
-        fill="var(--cora-areia)"
-      />
-      <g stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="3.2">
+      <image height="29" href={coraIconUrl} width="29" x="1.5" y="1.5" />
+      <g stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.85">
         <path d="M50.86 9.64A9 9 0 1 0 50.86 22.36" />
         <circle cx="64.5" cy="16" r="9" />
         <path d="M79.5 25V7H86.2A4.8 4.8 0 0 1 86.2 16.6H79.5M85.2 16.6L91.5 25" />
