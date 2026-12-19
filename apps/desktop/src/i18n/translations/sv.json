@@ -49,14 +49,14 @@
   "944981a11994d9b9": "Cora Codes använder Windows-backend för den här starten och försöker med WSL igen nästa gång appen startar.",
   "1d2cdba7f33a334f": "WSL-backend kunde inte starta",
   "3e6520db16ffddda": "Faller tillbaka på Windows-backend så att Cora Codes kan öppnas. Aktivera WSL-backend igen i Inställningar > Delning och åtkomst när WSL-distributionen är åtgärdad.",
-  "f2fcf18e12c0e62e": "En annan T3 Code-server, till exempel bakgrundstjänsten, använder den här datakatalogen, eller så är en äldre bakgrundstjänst konfigurerad för den. Stoppa den servern eller prova `t3 update`. Om den äldre startaren inte kan uppdatera kör du `t3 service uninstall` och installerar eventuellt om med `t3 service install` från ett aktuellt CLI. Använd `npx t3@latest` om `t3` saknas eller är inaktuellt, och skicka med `--base-dir` med tjänstens T3-hemkatalog till varje kommando. Öppna sedan T3 Code igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs.",
-  "f0c0472d40ded9c8": [
-    "En annan T3 Code-server, till exempel bakgrundstjänsten, använder den här datakatalogen, eller så är en äldre bakgrundstjänst konfigurerad för den. Stoppa den servern eller prova `t3 update`. Om den äldre startaren inte kan uppdatera kör du `t3 service uninstall` och installerar eventuellt om med `t3 service install` från ett aktuellt CLI. Använd `npx t3@latest` om `t3` saknas eller är inaktuellt, och skicka med `",
+  "aaebd378ab5b299b": "En annan Cora Codes-server, till exempel bakgrundstjänsten, använder den här datakatalogen, eller så är en äldre bakgrundstjänst konfigurerad för den. Stoppa den servern eller prova `t3 update`. Om den äldre startaren inte kan uppdatera kör du `t3 service uninstall` och installerar eventuellt om med `t3 service install` från ett aktuellt CLI. Använd `npx t3@latest` om `t3` saknas eller är inaktuellt, och skicka med `--base-dir` med tjänstens Cora Codes-hemkatalog till varje kommando. Öppna sedan Cora Codes igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs.",
+  "52a0a9133bb03590": [
+    "En annan Cora Codes-server, till exempel bakgrundstjänsten, använder den här datakatalogen, eller så är en äldre bakgrundstjänst konfigurerad för den. Stoppa den servern eller prova `t3 update`. Om den äldre startaren inte kan uppdatera kör du `t3 service uninstall` och installerar eventuellt om med `t3 service install` från ett aktuellt CLI. Använd `npx t3@latest` om `t3` saknas eller är inaktuellt, och skicka med `",
     ["flag"],
-    "` till varje kommando. Öppna sedan T3 Code igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs."
+    "` till varje kommando. Öppna sedan Cora Codes igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs."
   ],
-  "da633553704329ef": [
-    "T3 Codes bakgrundstjänst använder den här T3-hemkatalogen (PID ",
+  "87d98d6297bc6bd1": [
+    "Cora Codess bakgrundstjänst använder den här Cora Codes-hemkatalogen (PID ",
     ["pid"],
     ", port ",
     ["port"],
@@ -64,32 +64,32 @@
     ["version"],
     "). Stoppa den med `",
     ["command"],
-    "` och öppna T3 Code igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs."
+    "` och öppna Cora Codes igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs."
   ],
-  "8d2a42527fff502b": [
-    "T3 Codes bakgrundstjänst använder den här T3-hemkatalogen (PID ",
+  "033029f1961c0247": [
+    "Cora Codess bakgrundstjänst använder den här Cora Codes-hemkatalogen (PID ",
     ["pid"],
     ", port ",
     ["port"],
     "). Stoppa den med `",
     ["command"],
-    "` och öppna T3 Code igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs."
+    "` och öppna Cora Codes igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs."
   ],
-  "57a607f86f2e172e": [
-    "En annan T3 Code-server (till exempel `t3 serve` eller en som startats över SSH) använder den här T3-hemkatalogen (PID ",
+  "47b599adcc7788a8": [
+    "En annan Cora Codes-server (till exempel `t3 serve` eller en som startats över SSH) använder den här Cora Codes-hemkatalogen (PID ",
     ["pid"],
     ", port ",
     ["port"],
     ", version ",
     ["version"],
-    "). Om en T3 Code-app på en annan dator startade den över SSH startar den appen om den: ta bort eller koppla från SSH-miljön där, eller avsluta appen. Stoppa sedan servern och öppna T3 Code igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs."
+    "). Om en Cora Codes-app på en annan dator startade den över SSH startar den appen om den: ta bort eller koppla från SSH-miljön där, eller avsluta appen. Stoppa sedan servern och öppna Cora Codes igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs."
   ],
-  "ced465c680b76749": [
-    "En annan T3 Code-server (till exempel `t3 serve` eller en som startats över SSH) använder den här T3-hemkatalogen (PID ",
+  "d5d79bbc586b2d47": [
+    "En annan Cora Codes-server (till exempel `t3 serve` eller en som startats över SSH) använder den här Cora Codes-hemkatalogen (PID ",
     ["pid"],
     ", port ",
     ["port"],
-    "). Om en T3 Code-app på en annan dator startade den över SSH startar den appen om den: ta bort eller koppla från SSH-miljön där, eller avsluta appen. Stoppa sedan servern och öppna T3 Code igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs."
+    "). Om en Cora Codes-app på en annan dator startade den över SSH startar den appen om den: ta bort eller koppla från SSH-miljön där, eller avsluta appen. Stoppa sedan servern och öppna Cora Codes igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs."
   ],
   "8d0e24a49eef1cd1": "Kontrollera utvecklingsservern och försök igen.",
   "84da4a267b180590": "Bygg webbappen till den här mappen. Fönstret laddas om när index.html dyker upp.",
@@ -219,7 +219,7 @@
   "d0e24bc088b596e9": "Bläddra…",
   "823f1de841139edb": "Använd bara kod du litar på.",
   "bcc8af7701664bbc": "Gränssnittet och framtida ändringar kan komma åt dina anslutna miljöer och köra kommandon med dina behörigheter.",
-  "913be9aaf7c9ef7c": "Använd på egen risk. T3 Tools har begränsat ansvar.",
+  "d9fae9080ee03717": "Använd på egen risk. Cora Codes har begränsat ansvar.",
   "5b9857a9cd0e7a6f": "Användarvillkor",
   "da5fddb339325f89": "Guide till anpassade gränssnitt",
   "cb27bf7770f47446": "Lita på och använd",

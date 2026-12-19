@@ -3,7 +3,7 @@ import { resolveLocale } from "@t3tools/client-runtime/locales";
 import gtConfig from "../../gt.config.json";
 
 export const DEFAULT_LOCALE = gtConfig.defaultLocale;
-export const CORA_DEFAULT_LOCALE = "pt-BR";
+const CORA_DEFAULT_LOCALE = "pt-BR";
 export const SUPPORTED_LOCALES: ReadonlyArray<string> = [DEFAULT_LOCALE, ...gtConfig.locales];
 
 export function resolveWebLocaleSelection(

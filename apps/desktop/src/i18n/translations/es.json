@@ -49,14 +49,14 @@
   "944981a11994d9b9": "Cora Codes usará el backend de Windows en este inicio y volverá a intentar WSL la próxima vez que se abra la app.",
   "1d2cdba7f33a334f": "No se pudo iniciar el backend de WSL",
   "3e6520db16ffddda": "Se usa el backend de Windows para que Cora Codes pueda abrirse. Vuelve a activar el backend de WSL en Ajustes > Compartir y acceso cuando la distro de WSL esté arreglada.",
-  "f2fcf18e12c0e62e": "Otro servidor de T3 Code, como el servicio en segundo plano, está usando este directorio de datos, o hay configurado un servicio en segundo plano antiguo para él. Detén ese servidor o prueba `t3 update`. Si el lanzador antiguo no puede actualizarse, ejecuta `t3 service uninstall` y, si quieres, reinstálalo con `t3 service install` desde una CLI actual. Usa `npx t3@latest` si falta `t3` o está desactualizado, y pasa `--base-dir` con el directorio de T3 del servicio a cada comando. Después vuelve a abrir T3 Code. También puedes definir otro T3CODE_HOME y emparejarte con el servidor en ejecución.",
-  "f0c0472d40ded9c8": [
-    "Otro servidor de T3 Code, como el servicio en segundo plano, está usando este directorio de datos, o hay configurado un servicio en segundo plano antiguo para él. Detén ese servidor o prueba `t3 update`. Si el lanzador antiguo no puede actualizarse, ejecuta `t3 service uninstall` y, si quieres, reinstálalo con `t3 service install` desde una CLI actual. Usa `npx t3@latest` si falta `t3` o está desactualizado, y pasa `",
+  "aaebd378ab5b299b": "Otro servidor de Cora Codes, como el servicio en segundo plano, está usando este directorio de datos, o hay configurado un servicio en segundo plano antiguo para él. Detén ese servidor o prueba `t3 update`. Si el lanzador antiguo no puede actualizarse, ejecuta `t3 service uninstall` y, si quieres, reinstálalo con `t3 service install` desde una CLI actual. Usa `npx t3@latest` si falta `t3` o está desactualizado, y pasa `--base-dir` con el directorio de Cora Codes del servicio a cada comando. Después vuelve a abrir Cora Codes. También puedes definir otro T3CODE_HOME y emparejarte con el servidor en ejecución.",
+  "52a0a9133bb03590": [
+    "Otro servidor de Cora Codes, como el servicio en segundo plano, está usando este directorio de datos, o hay configurado un servicio en segundo plano antiguo para él. Detén ese servidor o prueba `t3 update`. Si el lanzador antiguo no puede actualizarse, ejecuta `t3 service uninstall` y, si quieres, reinstálalo con `t3 service install` desde una CLI actual. Usa `npx t3@latest` si falta `t3` o está desactualizado, y pasa `",
     ["flag"],
-    "` a cada comando. Después vuelve a abrir T3 Code. También puedes definir otro T3CODE_HOME y emparejarte con el servidor en ejecución."
+    "` a cada comando. Después vuelve a abrir Cora Codes. También puedes definir otro T3CODE_HOME y emparejarte con el servidor en ejecución."
   ],
-  "da633553704329ef": [
-    "El servicio en segundo plano de T3 Code está usando este directorio de T3 (PID ",
+  "87d98d6297bc6bd1": [
+    "El servicio en segundo plano de Cora Codes está usando este directorio de Cora Codes (PID ",
     ["pid"],
     ", puerto ",
     ["port"],
@@ -64,32 +64,32 @@
     ["version"],
     "). Detenlo con `",
     ["command"],
-    "` y vuelve a abrir T3 Code. También puedes definir otro T3CODE_HOME y emparejarte con el servidor en ejecución."
+    "` y vuelve a abrir Cora Codes. También puedes definir otro T3CODE_HOME y emparejarte con el servidor en ejecución."
   ],
-  "8d2a42527fff502b": [
-    "El servicio en segundo plano de T3 Code está usando este directorio de T3 (PID ",
+  "033029f1961c0247": [
+    "El servicio en segundo plano de Cora Codes está usando este directorio de Cora Codes (PID ",
     ["pid"],
     ", puerto ",
     ["port"],
     "). Detenlo con `",
     ["command"],
-    "` y vuelve a abrir T3 Code. También puedes definir otro T3CODE_HOME y emparejarte con el servidor en ejecución."
+    "` y vuelve a abrir Cora Codes. También puedes definir otro T3CODE_HOME y emparejarte con el servidor en ejecución."
   ],
-  "57a607f86f2e172e": [
-    "Otro servidor de T3 Code (por ejemplo, `t3 serve` o uno iniciado por SSH) está usando este directorio de T3 (PID ",
+  "47b599adcc7788a8": [
+    "Otro servidor de Cora Codes (por ejemplo, `t3 serve` o uno iniciado por SSH) está usando este directorio de Cora Codes (PID ",
     ["pid"],
     ", puerto ",
     ["port"],
     ", versión ",
     ["version"],
-    "). Si lo inició por SSH una app de T3 Code en otra máquina, esa app lo reinicia: quita o desconecta allí ese entorno SSH, o cierra esa app. Después detén el servidor y vuelve a abrir T3 Code. También puedes definir otro T3CODE_HOME y emparejarte con el servidor en ejecución."
+    "). Si lo inició por SSH una app de Cora Codes en otra máquina, esa app lo reinicia: quita o desconecta allí ese entorno SSH, o cierra esa app. Después detén el servidor y vuelve a abrir Cora Codes. También puedes definir otro T3CODE_HOME y emparejarte con el servidor en ejecución."
   ],
-  "ced465c680b76749": [
-    "Otro servidor de T3 Code (por ejemplo, `t3 serve` o uno iniciado por SSH) está usando este directorio de T3 (PID ",
+  "d5d79bbc586b2d47": [
+    "Otro servidor de Cora Codes (por ejemplo, `t3 serve` o uno iniciado por SSH) está usando este directorio de Cora Codes (PID ",
     ["pid"],
     ", puerto ",
     ["port"],
-    "). Si lo inició por SSH una app de T3 Code en otra máquina, esa app lo reinicia: quita o desconecta allí ese entorno SSH, o cierra esa app. Después detén el servidor y vuelve a abrir T3 Code. También puedes definir otro T3CODE_HOME y emparejarte con el servidor en ejecución."
+    "). Si lo inició por SSH una app de Cora Codes en otra máquina, esa app lo reinicia: quita o desconecta allí ese entorno SSH, o cierra esa app. Después detén el servidor y vuelve a abrir Cora Codes. También puedes definir otro T3CODE_HOME y emparejarte con el servidor en ejecución."
   ],
   "8d0e24a49eef1cd1": "Comprueba el servidor de desarrollo y vuelve a intentarlo.",
   "84da4a267b180590": "Compila la app web en esta carpeta. La ventana se recarga cuando aparece index.html.",
@@ -219,7 +219,7 @@
   "d0e24bc088b596e9": "Explorar…",
   "823f1de841139edb": "Usa solo código de confianza.",
   "bcc8af7701664bbc": "Esta interfaz y sus futuras modificaciones pueden acceder a tus entornos conectados y ejecutar comandos con tus permisos.",
-  "913be9aaf7c9ef7c": "Úsala bajo tu responsabilidad. La responsabilidad de T3 Tools es limitada.",
+  "d9fae9080ee03717": "Úsala bajo tu responsabilidad. La responsabilidad de Cora Codes es limitada.",
   "5b9857a9cd0e7a6f": "Términos de servicio",
   "da5fddb339325f89": "Guía de interfaces personalizadas",
   "cb27bf7770f47446": "Confiar y usar",

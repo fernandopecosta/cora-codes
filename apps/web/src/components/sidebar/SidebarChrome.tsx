@@ -198,7 +198,6 @@ function SidebarBrand({ onBackdrop }: { onBackdrop: boolean }) {
 function SidebarBrandMark({ onBackdrop }: { onBackdrop: boolean }) {
   return (
     <span className="inline-flex min-w-0 items-center gap-1.5 text-sm font-medium tracking-tight">
-      {/* oxlint-disable-next-line t3code/no-untranslated-copy -- product wordmark */}
       <T3Wordmark aria-label="Cora" className="h-4 w-auto shrink-0" />
       <span
         className={cn(
