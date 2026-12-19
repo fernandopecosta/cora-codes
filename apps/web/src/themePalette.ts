@@ -495,8 +495,8 @@ export function getStandardThemeColors(appearance: ThemeAppearance): ThemeColors
 
 // Match index.css painted standard surfaces so contrast solvers measure the actual page.
 const STANDARD_WEB_PAINTED_COLORS: Record<ThemeAppearance, Partial<ThemeColors>> = {
-  light: { canvas: "#faf6ee", messageSurface: "#efe7da" },
-  dark: { canvas: "#161410", messageSurface: "#26211a" },
+  light: { canvas: "#fcf8f3", messageSurface: "#ede6dc" },
+  dark: { canvas: "#1a1415", messageSurface: "#2b2223" },
 };
 
 /** The standard theme as index.css paints it, for solves that measure the page. */

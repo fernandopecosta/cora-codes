@@ -100,17 +100,27 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
   --appearance-contrast-base: 100%;
   --appearance-contrast-boost: 0%;
   --appearance-contrast-border-boost: 0%;
-  --appearance-contrast-target: #26211b;
-  --app-scrollbar-thumb: #d6c8b4;
-  --app-scrollbar-thumb-hover: #c2763e;
-  /* Cora Codes Ethereal brand primitives */
-  --cora-parchment: #faf6ee;
-  --cora-linen: #f3ece0;
-  --cora-umber: #26211b;
-  --cora-moss: #4d5e36;
-  --cora-amber: #c2763e;
-  --cora-pollen: #d9a74a;
-  --cora-blush: #d7b5a5;
+  --appearance-contrast-target: #2f2526;
+  --app-scrollbar-thumb: #d5cbc0;
+  --app-scrollbar-thumb-hover: #183c41;
+  /* Cora Codes brand primitives */
+  --cora-linho: #fcf8f3;
+  --cora-nevoa: #d1dfeb;
+  --cora-pessego: #ffc3a9;
+  --cora-petroleo: #183c41;
+  --cora-tinta: #2f2526;
+  /* Legacy brand aliases */
+  --cora-off-white: var(--cora-linho);
+  --cora-areia: #f4efe7;
+  --cora-azul-montanha: var(--cora-petroleo);
+  --cora-carvalho: var(--cora-pessego);
+  --cora-parchment: var(--cora-linho);
+  --cora-linen: #f4efe7;
+  --cora-umber: var(--cora-tinta);
+  --cora-moss: var(--cora-petroleo);
+  --cora-amber: var(--cora-pessego);
+  --cora-pollen: var(--cora-pessego);
+  --cora-blush: var(--cora-nevoa);
   /*
    * Compact UI geometry. Keep these values semantic so sidebar, palette,
    * tooltip, and toolbar controls cannot quietly drift apart.
@@ -165,10 +175,10 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
   }
 
   @variant dark {
-    --appearance-contrast-target: #f7f1e5;
-    /* Keeps the idle thumb above 3:1 (WCAG 1.4.11) on #161410 deep twilight umber. */
-    --app-scrollbar-thumb: rgb(247 241 229 / 28%);
-    --app-scrollbar-thumb-hover: rgb(212 149 90 / 68%);
+    --appearance-contrast-target: #fcf8f3;
+    /* Keeps the idle thumb above 3:1 (WCAG 1.4.11) on #1a1415 Tinta canvas. */
+    --app-scrollbar-thumb: rgb(252 248 243 / 28%);
+    --app-scrollbar-thumb-hover: rgb(255 195 169 / 68%);
     --glass-blur: 20px;
     --glass-opacity: 74%;
     --glass-saturation: 1.18;
@@ -194,6 +204,8 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
 @theme {
   --font-sans:
     -apple-system, BlinkMacSystemFont, "Inter Variable", "Segoe UI", system-ui, sans-serif;
+  --font-serif: "Iowan Old Style", "Baskerville", "Georgia", serif;
+  --font-display-serif: "Iowan Old Style", "Baskerville", "Georgia", serif;
   --font-mono:
     ui-monospace, "SF Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
 }
@@ -219,8 +231,8 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   /* The composer's elevation: a soft atmospheric lift pulled in under the surface, shared
      by the composer, its context strip and attached banners. */
-  --shadow-composer: 0 8px 28px -12px rgb(38 33 27 / 12%), 0 1px 2px rgb(38 33 27 / 5%);
-  --shadow-composer-dark: inset 0 1px rgb(251 247 238 / 5%), 0 18px 42px -18px rgb(0 0 0 / 82%);
+  --shadow-composer: 0 8px 28px -12px rgb(24 60 65 / 12%), 0 1px 2px rgb(47 37 38 / 6%);
+  --shadow-composer-dark: inset 0 1px rgb(252 248 243 / 5%), 0 18px 42px -18px rgb(8 16 18 / 82%);
   /* Overlap the lower toolbar backdrop by one pixel to cover the composer seam. */
   --spacing-composer-seam: calc(var(--spacing) * 4 - 1px);
   /* Dark-mode shade where an attached surface meets the composer: 10px of
@@ -525,8 +537,8 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
     var(--foreground) var(--appearance-contrast-border-boost)
   );
   box-shadow:
-    inset 0 1px rgb(255 253 249 / 60%),
-    0 24px 64px -24px rgb(38 33 27 / 24%);
+    inset 0 1px rgb(255 253 249 / 65%),
+    0 24px 64px -24px rgb(24 60 65 / 22%);
 
   @variant dark {
     border-color: color-mix(
@@ -535,8 +547,8 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
       var(--foreground) var(--appearance-contrast-border-boost)
     );
     box-shadow:
-      inset 0 1px rgb(251 247 238 / 7%),
-      0 24px 72px -20px rgb(0 0 0 / 88%);
+      inset 0 1px rgb(252 248 243 / 7%),
+      0 24px 72px -20px rgb(8 16 18 / 88%);
   }
 
   @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
@@ -544,36 +556,36 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
   }
 }
 
-/* Static multi-radial botanical light wash for draft/home hero surfaces (zero repaints). */
+/* Static multi-radial light wash (Névoa + Pêssego with subtle Petróleo depth; zero repaints). */
 @utility ethereal-hero-aura {
   background-image:
-    radial-gradient(56% 48% at 24% 24%, rgb(194 118 62 / 11%), transparent 72%),
-    radial-gradient(52% 46% at 78% 26%, rgb(77 94 54 / 10%), transparent 70%),
-    radial-gradient(46% 42% at 50% 34%, rgb(217 167 74 / 9%), transparent 68%),
-    radial-gradient(48% 40% at 72% 76%, rgb(215 181 165 / 9%), transparent 72%);
+    radial-gradient(56% 48% at 24% 24%, rgb(209 223 235 / 42%), transparent 72%),
+    radial-gradient(52% 46% at 78% 26%, rgb(255 195 169 / 24%), transparent 70%),
+    radial-gradient(46% 42% at 50% 34%, rgb(209 223 235 / 22%), transparent 68%),
+    radial-gradient(48% 40% at 72% 76%, rgb(24 60 65 / 5%), transparent 72%);
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 100%);
   mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 100%);
 
   @variant dark {
     background-image:
-      radial-gradient(56% 48% at 24% 24%, rgb(212 149 90 / 12%), transparent 72%),
-      radial-gradient(52% 46% at 78% 26%, rgb(134 155 101 / 10%), transparent 70%),
-      radial-gradient(46% 42% at 50% 34%, rgb(227 186 102 / 6%), transparent 68%),
-      radial-gradient(48% 40% at 72% 76%, rgb(200 155 139 / 6%), transparent 72%);
+      radial-gradient(56% 48% at 24% 24%, rgb(82 153 163 / 13%), transparent 72%),
+      radial-gradient(52% 46% at 78% 26%, rgb(255 195 169 / 10%), transparent 70%),
+      radial-gradient(46% 42% at 50% 34%, rgb(209 223 235 / 6%), transparent 68%),
+      radial-gradient(48% 40% at 72% 76%, rgb(24 60 65 / 14%), transparent 72%);
   }
 }
 
 @utility ethereal-emblem-halo {
   box-shadow:
-    0 12px 28px -10px rgb(77 94 54 / 28%),
-    0 4px 12px -4px rgb(194 118 62 / 22%),
-    0 0 0 1px rgb(251 247 238 / 45%);
+    0 12px 28px -10px rgb(24 60 65 / 28%),
+    0 4px 12px -4px rgb(255 195 169 / 34%),
+    0 0 0 1px rgb(252 248 243 / 55%);
 
   @variant dark {
     box-shadow:
-      0 14px 32px -10px rgb(212 149 90 / 32%),
-      0 6px 16px -6px rgb(0 0 0 / 65%),
-      0 0 0 1px rgb(251 247 238 / 16%);
+      0 14px 32px -10px rgb(82 153 163 / 28%),
+      0 6px 16px -6px rgb(8 16 18 / 68%),
+      0 0 0 1px rgb(252 248 243 / 14%);
   }
 }
 
@@ -582,27 +594,27 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
   -webkit-backdrop-filter: blur(10px) saturate(1.12);
   backdrop-filter: blur(10px) saturate(1.12);
   box-shadow:
-    inset 0 1px rgb(255 253 249 / 65%),
-    0 2px 10px -6px rgb(38 33 27 / 10%);
+    inset 0 1px rgb(255 253 249 / 70%),
+    0 2px 10px -6px rgb(24 60 65 / 12%);
 
   &:hover {
     background: color-mix(in srgb, var(--card) 96%, var(--accent));
     box-shadow:
-      inset 0 1px rgb(255 253 249 / 80%),
-      0 10px 24px -14px rgb(38 33 27 / 18%);
+      inset 0 1px rgb(255 253 249 / 85%),
+      0 10px 24px -14px rgb(24 60 65 / 20%);
   }
 
   @variant dark {
     background: color-mix(in srgb, var(--card) 78%, transparent);
     box-shadow:
-      inset 0 1px rgb(251 247 238 / 6%),
-      0 4px 14px -8px rgb(0 0 0 / 55%);
+      inset 0 1px rgb(252 248 243 / 6%),
+      0 4px 14px -8px rgb(8 16 18 / 58%);
 
     &:hover {
       background: color-mix(in srgb, var(--surface-raised) 88%, transparent);
       box-shadow:
-        inset 0 1px rgb(251 247 238 / 10%),
-        0 12px 28px -14px rgb(0 0 0 / 75%);
+        inset 0 1px rgb(252 248 243 / 10%),
+        0 12px 28px -14px rgb(8 16 18 / 78%);
     }
   }
 }
@@ -854,37 +866,37 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
     background-color: color-mix(in oklab, var(--primary) 45%, transparent);
   }
   :root {
-    /* Cora Codes Ethereal default artwork palettes (moss olive, amber terracotta, pollen gold).
+    /* Cora Codes default artwork palettes (Petróleo, Névoa, Pêssego, Linho, Tinta).
        Built-in themes override them with their own pigments in the components layer. */
-    --stage-art-top: #7b8d59;
-    --stage-art-mid: #4d5e36;
-    --stage-art-bottom: #2f3a21;
-    --stage-art-highlight: #faf6ee;
-    --stage-art-secondary: #d7b5a5;
-    --stage-art-tertiary: #c2763e;
-    --stage-art-line: #f3ece0;
-    --stage-art-celeste-highlight: #faf6ee;
-    --stage-art-celeste-secondary: #d9a74a;
-    --stage-art-violet-highlight: #f0d9a8;
-    --stage-art-grid-line: #f3ece0;
-    --stage-night-base-top: #2b2419;
-    --stage-night-base-mid: #201c16;
-    --stage-night-base-bottom: #161410;
+    --stage-art-top: #3d7f88;
+    --stage-art-mid: #183c41;
+    --stage-art-bottom: #0f262a;
+    --stage-art-highlight: #fcf8f3;
+    --stage-art-secondary: #d1dfeb;
+    --stage-art-tertiary: #ffc3a9;
+    --stage-art-line: #f4efe7;
+    --stage-art-celeste-highlight: #fcf8f3;
+    --stage-art-celeste-secondary: #d1dfeb;
+    --stage-art-violet-highlight: #ffc3a9;
+    --stage-art-grid-line: #f4efe7;
+    --stage-night-base-top: #2f2526;
+    --stage-night-base-mid: #231b1c;
+    --stage-night-base-bottom: #1a1415;
     --stage-night-top: var(--stage-night-base-top);
     --stage-night-mid: var(--stage-night-base-mid);
     --stage-night-bottom: var(--stage-night-base-bottom);
-    --stage-night-highlight: #d4955a;
-    --stage-night-secondary: #869b65;
-    --stage-night-tertiary: #e3ba66;
-    --stage-night-line: #f7f1e5;
-    --stage-night-glow-highlight: #c2763e;
-    --stage-night-glow-secondary: #4d5e36;
-    --stage-night-sparkle: #e3ba66;
+    --stage-night-highlight: #ffc3a9;
+    --stage-night-secondary: #5299a3;
+    --stage-night-tertiary: #d1dfeb;
+    --stage-night-line: #fcf8f3;
+    --stage-night-glow-highlight: #ffc3a9;
+    --stage-night-glow-secondary: #3d7f88;
+    --stage-night-sparkle: #d1dfeb;
 
     @variant dark {
-      --stage-art-top: #5e7042;
-      --stage-art-mid: #3d4b29;
-      --stage-art-bottom: #212817;
+      --stage-art-top: #2b5d64;
+      --stage-art-mid: #183c41;
+      --stage-art-bottom: #0d2023;
     }
   }
 
@@ -1307,7 +1319,7 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
 :root {
   color-scheme: light;
   --radius: 0.625rem;
-  --background: #faf6ee;
+  --background: #fcf8f3;
   --app-chrome-background: var(--background);
   --toolbar-background: var(--app-chrome-background);
   --toolbar-foreground: var(--foreground);
@@ -1315,61 +1327,61 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
   --toolbar-control: var(--card);
   --toolbar-control-foreground: var(--foreground);
   --toolbar-control-hover: var(--accent);
-  --surface-raised: #f3ece0;
-  --foreground: #26211b;
+  --surface-raised: #f4efe7;
+  --foreground: #2f2526;
   --card: #fffdf9;
-  --card-foreground: #26211b;
+  --card-foreground: #2f2526;
   --popover: #fffdfb;
-  --popover-foreground: #26211b;
-  --primary: #4d5e36;
-  --primary-foreground: #faf6ee;
-  --secondary: #f3ece0;
-  --secondary-foreground: #26211b;
-  --muted: #f3ece0;
-  --muted-foreground: #6b6054;
-  --placeholder: #7a6f62;
-  --secondary-label: #6b6054;
-  --icon-muted: #6b6054;
-  /* Warm linen-parchment step so user turns lift cleanly off the sunlit canvas. */
-  --message-surface: #efe7da;
+  --popover-foreground: #2f2526;
+  --primary: #183c41;
+  --primary-foreground: #fcf8f3;
+  --secondary: #f4efe7;
+  --secondary-foreground: #2f2526;
+  --muted: #f4efe7;
+  --muted-foreground: #685c5d;
+  --placeholder: #6e6162;
+  --secondary-label: #685c5d;
+  --icon-muted: #685c5d;
+  /* Warm linen-sand step so user turns lift cleanly off the Linho canvas. */
+  --message-surface: #ede6dc;
   --message-foreground: var(--foreground);
   --message-action: var(--primary);
   --message-action-foreground: var(--primary-foreground);
-  --message-action-hover: #3d4c2a;
-  --accent: #efe7da;
-  --accent-foreground: #26211b;
-  --error: #c24136;
-  --error-foreground: #962920;
+  --message-action-hover: #112d31;
+  --accent: #ede6dc;
+  --accent-foreground: #2f2526;
+  --error: #b83c34;
+  --error-foreground: #8f2620;
   --tool-error-icon: var(--error);
   --error-surface: color-mix(in srgb, var(--error) 8%, transparent);
   --destructive: var(--error);
-  --border: #e4d9c8;
-  --input: #d6c8b4;
-  --ring: #4d5e36;
+  --border: #e4dcd2;
+  --input: #d5cbc0;
+  --ring: #183c41;
   --destructive-foreground: var(--error-foreground);
-  --info: #4d5e36;
-  --info-foreground: #3d4c2a;
-  /* Read aloud: a soft wash on the block being read and a strong one on the spoken word. */
+  --info: #183c41;
+  --info-foreground: #183c41;
+  /* Read aloud: a soft Névoa-Petróleo wash on the block and a crisp highlight on the spoken word. */
   --read-aloud-block: color-mix(in srgb, var(--info) 9%, transparent);
   --read-aloud-word: color-mix(in srgb, var(--info) 32%, transparent);
   /* Messages from a guest link, and the sidebar Request status. */
-  --guest: #c2763e;
-  --guest-foreground: #8a4c1e;
+  --guest: #b85d38;
+  --guest-foreground: #873e1f;
   --guest-surface: color-mix(in srgb, var(--guest) 14%, var(--message-surface));
-  --success: #4d6e43;
-  --success-foreground: #334f2c;
-  --warning: #c2763e;
-  --warning-foreground: #8a4c1e;
+  --success: #2b6e57;
+  --success-foreground: #1f5341;
+  --warning: #b85d38;
+  --warning-foreground: #873e1f;
   --warning-surface: color-mix(in srgb, var(--warning) 14%, transparent);
   --update: var(--primary);
   --update-foreground: var(--primary);
-  /* Keep every sidebar primitive on the warm linen surface hierarchy, including
+  /* Keep every sidebar primitive on the warm Linho surface hierarchy, including
      portaled mobile sheets and settings navigation outside the app sidebar. */
-  --sidebar: #f3ece0;
+  --sidebar: #f4efe7;
   --sidebar-foreground: var(--foreground);
   --sidebar-muted-foreground: var(--muted-foreground);
-  --sidebar-control-surface: #eae0d0;
-  --sidebar-row-hover: #faf6ee;
+  --sidebar-control-surface: #ebe3d8;
+  --sidebar-row-hover: #fcf8f3;
   --sidebar-row-active: #fffdf9;
   --sidebar-row-selected: #fffdf9;
   --sidebar-border: var(--border);
@@ -1378,116 +1390,116 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
   --code-foreground: var(--foreground);
   --terminal-background: var(--background);
   --terminal-foreground: var(--foreground);
-  --terminal-cursor: #4d5e36;
-  --terminal-selection-background: rgb(77 94 54 / 18%);
+  --terminal-cursor: #183c41;
+  --terminal-selection-background: rgb(209 223 235 / 65%);
 
   @variant dark {
     color-scheme: dark;
-    /* Twilight botanical umber ladder (#161410 -> #201c16 -> #27221b) paired with warm
-       ivory text, luminous amber actions, and sage moss highlights. */
-    --background: #161410;
-    --surface-raised: #27221b;
-    --foreground: #f7f1e5;
-    --card: #201c16;
-    --card-foreground: #f7f1e5;
-    --popover: #2e281f;
-    --popover-foreground: #f7f1e5;
-    --primary: #d4955a;
-    --primary-foreground: #161410;
-    --secondary: #242019;
-    --secondary-foreground: #f7f1e5;
-    --muted: #242019;
-    --muted-foreground: #aea393;
-    --placeholder: #958a7b;
-    --secondary-label: #aea393;
-    --icon-muted: #aea393;
-    --accent: #2a241c;
-    --accent-foreground: #f7f1e5;
-    /* A user turn sits cleanly above the composer surface on the twilight umber ladder. */
-    --message-surface: #26211a;
-    --message-action: #d4955a;
-    --message-action-foreground: #161410;
-    --message-action-hover: #e2a972;
-    --error: #df685b;
-    --error-foreground: #f4968c;
-    --tool-error-icon: #f4968c;
+    /* Tinta dark surface ladder (#1a1415 -> #231b1c -> #2f2526) paired with Linho
+       ink, lifted Petróleo actions, and sunlit Pêssego highlights. */
+    --background: #1a1415;
+    --surface-raised: #2f2526;
+    --foreground: #fcf8f3;
+    --card: #231b1c;
+    --card-foreground: #fcf8f3;
+    --popover: #362b2c;
+    --popover-foreground: #fcf8f3;
+    --primary: #5299a3;
+    --primary-foreground: #1a1415;
+    --secondary: #271f20;
+    --secondary-foreground: #fcf8f3;
+    --muted: #271f20;
+    --muted-foreground: #b9adae;
+    --placeholder: #9f9394;
+    --secondary-label: #b9adae;
+    --icon-muted: #b9adae;
+    --accent: #2f2526;
+    --accent-foreground: #fcf8f3;
+    /* A user turn sits cleanly above the composer surface on the Tinta ladder. */
+    --message-surface: #2b2223;
+    --message-action: #5299a3;
+    --message-action-foreground: #1a1415;
+    --message-action-hover: #64acb6;
+    --error: #e26a62;
+    --error-foreground: #f59d96;
+    --tool-error-icon: #f59d96;
     --error-surface: color-mix(in srgb, var(--error) 16%, transparent);
-    --border: #332c23;
-    --input: #42392e;
-    --ring: #d4955a;
-    --info: #869b65;
-    --info-foreground: #b2c693;
+    --border: #382d2e;
+    --input: #483b3c;
+    --ring: #5299a3;
+    --info: #5299a3;
+    --info-foreground: #9fd0d7;
     --read-aloud-block: color-mix(in srgb, var(--info) 22%, transparent);
     --read-aloud-word: color-mix(in srgb, var(--info) 55%, transparent);
-    --guest: #d4955a;
-    --guest-foreground: #ecc194;
-    --success: #799e68;
-    --success-foreground: #a8c998;
-    --warning: #e3ba66;
-    --warning-foreground: #f2d28b;
+    --guest: #ffc3a9;
+    --guest-foreground: #ffd9c7;
+    --success: #5ba88e;
+    --success-foreground: #93d4be;
+    --warning: #f2a988;
+    --warning-foreground: #ffc3a9;
     --warning-surface: color-mix(in srgb, var(--warning) 18%, transparent);
-    --update: #869b65;
-    --update-foreground: #b2c693;
-    --sidebar: #1b1813;
-    --sidebar-foreground: #f7f1e5;
-    --sidebar-muted-foreground: #aea393;
-    --sidebar-control-surface: #27221b;
-    --sidebar-row-hover: #252019;
-    --sidebar-row-active: #2e281f;
-    --sidebar-row-selected: #2b251d;
-    --sidebar-border: #332c23;
-    --sidebar-stage-fade: #1b1813;
-    --code-background: #1d1914;
-    --code-foreground: #f7f1e5;
-    --terminal-cursor: #d4955a;
-    --terminal-selection-background: rgb(212 149 90 / 24%);
+    --update: #5299a3;
+    --update-foreground: #9fd0d7;
+    --sidebar: #231b1c;
+    --sidebar-foreground: #fcf8f3;
+    --sidebar-muted-foreground: #b9adae;
+    --sidebar-control-surface: #2f2526;
+    --sidebar-row-hover: #2b2223;
+    --sidebar-row-active: #34292a;
+    --sidebar-row-selected: #312728;
+    --sidebar-border: #382d2e;
+    --sidebar-stage-fade: #231b1c;
+    --code-background: #20191a;
+    --code-foreground: #fcf8f3;
+    --terminal-cursor: #ffc3a9;
+    --terminal-selection-background: rgb(82 153 163 / 28%);
   }
 }
 
-/* Keep both sidebar implementations (default and legacy) on Cora's Ethereal
-   sunlit linen hierarchy in light mode and twilight canopy in dark mode. */
+/* Keep both sidebar implementations (default and legacy) on Cora's Linho
+   hierarchy in light mode and deep Tinta in dark mode. */
 [data-app-sidebar] {
-  --background: #faf6ee;
-  --foreground: #26211b;
+  --background: #fcf8f3;
+  --foreground: #2f2526;
   --card: #fffdf9;
-  --card-foreground: #26211b;
-  --accent: #efe7da;
-  --accent-foreground: #26211b;
-  --muted: #f3ece0;
-  --muted-foreground: #6b6054;
-  --border: #e4d9c8;
-  --input: #d6c8b4;
-  --sidebar: #f3ece0;
-  --sidebar-foreground: #26211b;
-  --sidebar-muted-foreground: #6b6054;
-  --sidebar-control-surface: #eae0d0;
-  --sidebar-row-hover: #faf6ee;
+  --card-foreground: #2f2526;
+  --accent: #ede6dc;
+  --accent-foreground: #2f2526;
+  --muted: #f4efe7;
+  --muted-foreground: #685c5d;
+  --border: #e4dcd2;
+  --input: #d5cbc0;
+  --sidebar: #f4efe7;
+  --sidebar-foreground: #2f2526;
+  --sidebar-muted-foreground: #685c5d;
+  --sidebar-control-surface: #ebe3d8;
+  --sidebar-row-hover: #fcf8f3;
   --sidebar-row-active: #fffdf9;
   --sidebar-row-selected: #fffdf9;
-  --sidebar-border: #e4d9c8;
+  --sidebar-border: #e4dcd2;
   --sidebar-stage-fade: var(--sidebar);
 
   @variant dark {
-    --background: #161410;
-    --foreground: #f7f1e5;
-    --card: #1b1813;
+    --background: #1a1415;
+    --foreground: #fcf8f3;
+    --card: #231b1c;
     --card-foreground: var(--foreground);
-    --accent: #2a241c;
-    --accent-foreground: #f7f1e5;
-    --muted: #242019;
-    --muted-foreground: #aea393;
-    --border: #332c23;
-    --input: #42392e;
+    --accent: #2f2526;
+    --accent-foreground: #fcf8f3;
+    --muted: #271f20;
+    --muted-foreground: #b9adae;
+    --border: #382d2e;
+    --input: #483b3c;
     --sidebar: var(--card);
     --sidebar-foreground: var(--foreground);
     --sidebar-muted-foreground: var(--muted-foreground);
-    --sidebar-control-surface: #27221b;
-    --sidebar-row-hover: #252019;
-    --sidebar-row-active: #2e281f;
-    --sidebar-row-selected: #2b251d;
+    --sidebar-control-surface: #2f2526;
+    --sidebar-row-hover: #2b2223;
+    --sidebar-row-active: #34292a;
+    --sidebar-row-selected: #312728;
     --sidebar-border: var(--border);
     --sidebar-stage-fade: var(--card);
-    --secondary-label: #a39787;
+    --secondary-label: #aea2a3;
   }
 }
 
@@ -2635,8 +2647,8 @@ code {
 :root {
   --diff-addition: var(--success);
   --diff-deletion: var(--destructive);
-  --diff-addition-foreground: light-dark(#295940, #86c7a3);
-  --diff-deletion-foreground: light-dark(#9e251e, #f28b82);
+  --diff-addition-foreground: light-dark(#1f5341, #93d4be);
+  --diff-deletion-foreground: light-dark(#8f2620, #f59d96);
 }
 
 /* Chat width setting. Comfortable keeps the default --chat-content-max-width,

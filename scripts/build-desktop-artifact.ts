@@ -2678,24 +2678,41 @@ export const stageDesktopDmgBackground = Effect.fn("stageDesktopDmgBackground")(
 ) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const sourcePath = path.join(stageResourcesDir, "dmg", `dmg-background-${channel}.svg`);
-  if (!(yield* fs.exists(sourcePath))) {
-    return yield* new DesktopDmgBackgroundSourceMissingError({ channel, sourcePath });
+  const dmgDir = path.join(stageResourcesDir, "dmg");
+  const pngSourcePath = path.join(dmgDir, `dmg-background-${channel}.png`);
+  const svgSourcePath = path.join(dmgDir, `dmg-background-${channel}.svg`);
+  const target1xPath = path.join(dmgDir, `dmg-background-${channel}.png`);
+  const target2xPath = path.join(dmgDir, `dmg-background-${channel}@2x.png`);
+
+  if (yield* fs.exists(pngSourcePath)) {
+    // Preserve the 2x Retina PNG master before downscaling the 1x fallback in place.
+    yield* fs.copyFile(pngSourcePath, target2xPath);
+    yield* runCommand(
+      ChildProcess.make({})`sips -s format png -z 432 640 ${target2xPath} --out ${target1xPath}`,
+      {
+        label: `sips ${channel} DMG background@1x`,
+        verbose,
+      },
+    );
+    return;
+  }
+
+  if (!(yield* fs.exists(svgSourcePath))) {
+    return yield* new DesktopDmgBackgroundSourceMissingError({
+      channel,
+      sourcePath: pngSourcePath,
+    });
   }
 
   for (const output of [
     { suffix: "", width: 640, height: 432 },
     { suffix: "@2x", width: 1280, height: 864 },
   ] as const) {
-    const targetPath = path.join(
-      stageResourcesDir,
-      "dmg",
-      `dmg-background-${channel}${output.suffix}.png`,
-    );
+    const targetPath = path.join(dmgDir, `dmg-background-${channel}${output.suffix}.png`);
     yield* runCommand(
       ChildProcess.make(
         {},
-      )`sips -s format png -z ${output.height} ${output.width} ${sourcePath} --out ${targetPath}`,
+      )`sips -s format png -z ${output.height} ${output.width} ${svgSourcePath} --out ${targetPath}`,
       {
         label: `sips ${channel} DMG background${output.suffix || "@1x"}`,
         verbose,

@@ -1,44 +1,63 @@
 import type { ColorValue } from "react-native";
-import Svg, { Circle, G, Path } from "react-native-svg";
+import Svg, { Circle, Ellipse, G, Path, Rect } from "react-native-svg";
 import { withUniwind } from "uniwind";
 
 const ThemedPath = withUniwind(Path);
 const ThemedCircle = withUniwind(Circle);
+const ThemedEllipse = withUniwind(Ellipse);
+const ThemedRect = withUniwind(Rect);
 
-const RIBBON_UPPER_PATH =
-  "M27.5 64.5C21.2 52.5 22.8 33.8 34.4 22.6C45.8 11.6 64.2 12.6 74.6 24.4C78.8 29.2 78.6 36.6 73.6 40.4C68.6 44.2 62.6 41.2 58.6 36.2C54.2 30.8 49.4 25.4 43.2 28.4C36.6 31.6 32.8 41.8 29.8 52.4C28.8 56.2 28.1 60.4 27.5 64.5Z";
+const PETAL_ANGLES = [0, 30, 60, 90, 120, 150, 180, 210, 240, 270] as const;
 
-const RIBBON_LOWER_PATH =
-  "M27.5 35.5C21.2 47.5 22.8 66.2 34.4 77.4C45.8 88.4 64.2 87.4 74.6 75.6C78.8 70.8 78.6 63.4 73.6 59.6C68.6 55.8 62.6 58.8 58.6 63.8C54.2 69.2 49.4 74.6 43.2 71.6C36.6 68.4 32.8 58.2 29.8 47.6C28.8 43.8 28.1 39.6 27.5 35.5Z";
+const PIXEL_SQUARES = [
+  { x: 74.07, y: 24.05, size: 9.95 },
+  { x: 99.14, y: 19.03, size: 4.88 },
+  { x: 89.04, y: 34.03, size: 12.49 },
+  { x: 106.63, y: 46.51, size: 4.89 },
+  { x: 76.57, y: 46.42, size: 9.75 },
+] as const;
 
 export function T3Wordmark(props: {
   readonly height: number;
   readonly color?: ColorValue;
   readonly colorClassName?: string;
 }) {
-  const aspectRatio = 104 / 24;
+  const aspectRatio = 114 / 32;
   return (
     <Svg
       accessibilityLabel="Cora"
       height={props.height}
       width={props.height * aspectRatio}
-      viewBox="10 4 104 24"
+      viewBox="0 0 114 32"
     >
-      <G transform="translate(10 4) scale(0.24)">
-        <ThemedPath
-          d={RIBBON_LOWER_PATH}
-          color={props.color}
-          colorClassName={props.colorClassName}
-          fill="currentColor"
-          fillOpacity={0.58}
-        />
-        <ThemedPath
-          d={RIBBON_UPPER_PATH}
-          color={props.color}
-          colorClassName={props.colorClassName}
-          fill="currentColor"
-          fillOpacity={0.92}
-        />
+      <G transform="translate(-1.5 -1.5) scale(0.2734375)">
+        {PETAL_ANGLES.map((angle) => (
+          <ThemedEllipse
+            key={angle}
+            cx={89.01}
+            cy={64}
+            rx={22.74}
+            ry={7.49}
+            rotation={angle}
+            originX={64}
+            originY={64}
+            color={props.color}
+            colorClassName={props.colorClassName}
+            fill="currentColor"
+          />
+        ))}
+        {PIXEL_SQUARES.map((square) => (
+          <ThemedRect
+            key={`${square.x}-${square.y}`}
+            x={square.x}
+            y={square.y}
+            width={square.size}
+            height={square.size}
+            color={props.color}
+            colorClassName={props.colorClassName}
+            fill="currentColor"
+          />
+        ))}
       </G>
       <ThemedPath
         d="M50.86 9.64A9 9 0 1 0 50.86 22.36"
@@ -48,7 +67,7 @@ export function T3Wordmark(props: {
         stroke="currentColor"
         strokeLinecap="round"
         strokeLinejoin="round"
-        strokeWidth={2.9}
+        strokeWidth={2.85}
       />
       <ThemedCircle
         cx={64.5}
@@ -60,7 +79,7 @@ export function T3Wordmark(props: {
         stroke="currentColor"
         strokeLinecap="round"
         strokeLinejoin="round"
-        strokeWidth={2.9}
+        strokeWidth={2.85}
       />
       <ThemedPath
         d="M79.5 25V7H86.2A4.8 4.8 0 0 1 86.2 16.6H79.5M85.2 16.6L91.5 25"
@@ -70,7 +89,7 @@ export function T3Wordmark(props: {
         stroke="currentColor"
         strokeLinecap="round"
         strokeLinejoin="round"
-        strokeWidth={2.9}
+        strokeWidth={2.85}
       />
       <ThemedPath
         d="M96.5 25L103.5 7L110.5 25M98.8 19.6H108.2"
@@ -80,7 +99,7 @@ export function T3Wordmark(props: {
         stroke="currentColor"
         strokeLinecap="round"
         strokeLinejoin="round"
-        strokeWidth={2.9}
+        strokeWidth={2.85}
       />
     </Svg>
   );

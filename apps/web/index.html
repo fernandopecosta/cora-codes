@@ -6,15 +6,15 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content"
     />
-    <meta name="theme-color" content="#FAF6EE" />
+    <meta name="theme-color" content="#FCF8F3" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <script>
       (() => {
-        const LIGHT_BACKGROUND = "#FAF6EE";
-        const DARK_BACKGROUND = "#161410";
+        const LIGHT_BACKGROUND = "#FCF8F3";
+        const DARK_BACKGROUND = "#1A1415";
         const CUSTOM_THEMES_STORAGE_KEY = "t3code:themes:v1";
         const ENVIRONMENT_THEMES_STORAGE_KEY = "t3code:environment-themes:v1";
         const THEME_FOLLOW_SYSTEM_STORAGE_KEY = "t3code:theme-follow-system";
@@ -22,14 +22,14 @@
         const THEME_HALVES_STORAGE_KEY = "t3code:theme-halves:v1";
         const SPLASH_COLORS = {
           light: {
-            background: "#FAF6EE",
-            foreground: "#26211B",
-            accent: "#4D5E36",
+            background: "#FCF8F3",
+            foreground: "#2F2526",
+            accent: "#183C41",
           },
           dark: {
-            background: "#161410",
-            foreground: "#F7F1E5",
-            accent: "#D4955A",
+            background: "#1A1415",
+            foreground: "#FCF8F3",
+            accent: "#5299A3",
           },
         };
         // These are the runtime defaults used to complete a custom palette
@@ -403,15 +403,15 @@
       }
 
       body {
-        background: #faf6ee;
-        color: #26211b;
+        background: #fcf8f3;
+        color: #2f2526;
         font-family:
           -apple-system, BlinkMacSystemFont, "Inter Variable", "Segoe UI", system-ui, sans-serif;
       }
 
       html.dark body {
-        background: #161410;
-        color: #f7f1e5;
+        background: #1a1415;
+        color: #fcf8f3;
       }
 
       #boot-shell {
@@ -443,7 +443,12 @@
       #boot-shell-logo {
         width: 64px;
         height: 64px;
-        object-fit: contain;
+        display: block;
+        filter: drop-shadow(0 8px 20px rgb(24 60 65 / 12%));
+      }
+
+      html.dark #boot-shell-logo {
+        filter: drop-shadow(0 10px 24px rgb(0 0 0 / 42%));
       }
 
       #boot-shell-progress {
@@ -508,8 +513,8 @@
       }
 
       #boot-error {
-        --boot-error-fg: #26211b;
-        --boot-error-bg: #faf6ee;
+        --boot-error-fg: #2f2526;
+        --boot-error-bg: #fcf8f3;
         --boot-error-line: color-mix(in srgb, currentColor 12%, transparent);
         display: flex;
         flex-direction: column;
@@ -522,8 +527,8 @@
       }
 
       html.dark #boot-error {
-        --boot-error-fg: #f7f1e5;
-        --boot-error-bg: #161410;
+        --boot-error-fg: #fcf8f3;
+        --boot-error-bg: #1a1415;
       }
 
       html[data-theme-selected="true"] #boot-error {
@@ -742,7 +747,71 @@
     <div id="root">
       <div id="boot-shell">
         <div id="boot-shell-card" aria-label="Tela inicial do Cora Codes">
-          <img id="boot-shell-logo" src="/icon-192x192.png" alt="" aria-hidden="true" />
+          <svg
+            id="boot-shell-logo"
+            viewBox="0 0 128 128"
+            fill="none"
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <radialGradient
+                id="boot-cora-nevoa"
+                gradientUnits="userSpaceOnUse"
+                cx="122"
+                cy="6"
+                r="92"
+              >
+                <stop offset="0%" stop-color="#D1DFEB" stop-opacity="0.94" />
+                <stop offset="55%" stop-color="#D1DFEB" stop-opacity="0.34" />
+                <stop offset="100%" stop-color="#D1DFEB" stop-opacity="0" />
+              </radialGradient>
+              <radialGradient
+                id="boot-cora-pessego"
+                gradientUnits="userSpaceOnUse"
+                cx="6"
+                cy="122"
+                r="95"
+              >
+                <stop offset="0%" stop-color="#FFC3A9" stop-opacity="0.96" />
+                <stop offset="55%" stop-color="#FFC3A9" stop-opacity="0.36" />
+                <stop offset="100%" stop-color="#FFC3A9" stop-opacity="0" />
+              </radialGradient>
+              <clipPath id="boot-cora-clip">
+                <path
+                  d="M64 0.5 C126.74 0.5 127.5 1.26 127.5 64 C127.5 126.74 126.74 127.5 64 127.5 C1.26 127.5 0.5 126.74 0.5 64 C0.5 1.26 1.26 0.5 64 0.5Z"
+                />
+              </clipPath>
+            </defs>
+            <g clip-path="url(#boot-cora-clip)">
+              <rect width="128" height="128" fill="#FCF8F3" />
+              <rect width="128" height="128" fill="url(#boot-cora-nevoa)" />
+              <rect width="128" height="128" fill="url(#boot-cora-pessego)" />
+              <g fill="#183C41">
+                <ellipse cx="89.01" cy="64" rx="22.74" ry="7.49" />
+                <ellipse cx="89.01" cy="64" rx="22.74" ry="7.49" transform="rotate(30 64 64)" />
+                <ellipse cx="89.01" cy="64" rx="22.74" ry="7.49" transform="rotate(60 64 64)" />
+                <ellipse cx="89.01" cy="64" rx="22.74" ry="7.49" transform="rotate(90 64 64)" />
+                <ellipse cx="89.01" cy="64" rx="22.74" ry="7.49" transform="rotate(120 64 64)" />
+                <ellipse cx="89.01" cy="64" rx="22.74" ry="7.49" transform="rotate(150 64 64)" />
+                <ellipse cx="89.01" cy="64" rx="22.74" ry="7.49" transform="rotate(180 64 64)" />
+                <ellipse cx="89.01" cy="64" rx="22.74" ry="7.49" transform="rotate(210 64 64)" />
+                <ellipse cx="89.01" cy="64" rx="22.74" ry="7.49" transform="rotate(240 64 64)" />
+                <ellipse cx="89.01" cy="64" rx="22.74" ry="7.49" transform="rotate(270 64 64)" />
+                <rect x="74.07" y="24.05" width="9.95" height="9.95" />
+                <rect x="99.14" y="19.03" width="4.88" height="4.88" />
+                <rect x="89.04" y="34.03" width="12.49" height="12.49" />
+                <rect x="106.63" y="46.51" width="4.89" height="4.89" />
+                <rect x="76.57" y="46.42" width="9.75" height="9.75" />
+              </g>
+            </g>
+            <path
+              d="M64 0.5 C126.74 0.5 127.5 1.26 127.5 64 C127.5 126.74 126.74 127.5 64 127.5 C1.26 127.5 0.5 126.74 0.5 64 C0.5 1.26 1.26 0.5 64 0.5Z"
+              stroke="#183C41"
+              stroke-opacity="0.16"
+              stroke-width="1.2"
+            />
+          </svg>
           <div id="boot-shell-progress" hidden>
             <p id="boot-shell-progress-title">Finalizando atualização</p>
             <div id="boot-shell-progress-track" aria-hidden="true">

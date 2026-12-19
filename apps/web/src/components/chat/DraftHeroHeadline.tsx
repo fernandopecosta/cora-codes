@@ -208,7 +208,7 @@ export function DraftHeroHeadline({
     <button
       type="button"
       onClick={openAddProject}
-      className="pointer-events-auto inline min-w-0 max-w-full cursor-pointer border-muted-foreground/35 border-b border-dotted text-muted-foreground/60 transition-colors hover:border-muted-foreground/60 hover:text-muted-foreground/80 focus-visible:rounded-sm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+      className="pointer-events-auto inline min-w-0 max-w-full cursor-pointer border-muted-foreground/35 border-b border-dotted font-sans text-muted-foreground/60 transition-colors hover:border-muted-foreground/60 hover:text-muted-foreground/80 focus-visible:rounded-sm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
     >
       <DraftProjectName value={resolvedProjectTitle ?? gt`Add a project`} singleLine />
     </button>
@@ -260,11 +260,13 @@ export function DraftHeroHeadline({
         />
       </div>
       {hasResolvedProject && !isScratchDraft ? (
-        <DraftHeroProjectHeading projectName={resolvedProjectTitle ?? gt`Choose a project`}>
-          {projectSelector}
-        </DraftHeroProjectHeading>
+        <div className="w-full font-serif">
+          <DraftHeroProjectHeading projectName={resolvedProjectTitle ?? gt`Choose a project`}>
+            {projectSelector}
+          </DraftHeroProjectHeading>
+        </div>
       ) : (
-        <h1 className="w-full text-center font-normal text-2xl text-foreground tracking-tight sm:text-3xl">
+        <h1 className="w-full text-center font-serif font-normal text-2xl text-foreground tracking-tight sm:text-3xl">
           {isScratchDraft ? (
             <T>What shall we build or create today?</T>
           ) : canChooseProject ? (
@@ -454,7 +456,9 @@ function DraftHeroProjectPicker({
             />
           }
         >
-          <DraftProjectName value={triggerLabel} singleLine />
+          <span className="min-w-0 font-sans">
+            <DraftProjectName value={triggerLabel} singleLine />
+          </span>
         </TooltipTrigger>
         {resolvedProjectTitle && !isScratchDraft ? (
           <TooltipPopup side="top" dir={textDirection(resolvedProjectTitle)}>

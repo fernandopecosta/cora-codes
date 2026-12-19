@@ -4,113 +4,113 @@
   width: 100%;
   height: 100%;
 
-  /* Cora Codes Ethereal Light Palette: sunlit parchment #FAF6EE, linen #F3ECE0, umber #26211B, moss olive #4D5E36, amber ochre #C2763E */
-  --default-bg-color: #faf6ee;
-  --island-bg-color: #f3ece0;
+  /* Cora Codes Light Palette: Linho #FCF8F3, warm linen-sand #F4EFE7, Névoa #D1DFEB, Pêssego #FFC3A9, Petróleo #183C41, Tinta #2F2526 */
+  --default-bg-color: #fcf8f3;
+  --island-bg-color: #f4efe7;
   --popup-bg-color: #fffdf9;
-  --popup-secondary-bg-color: #f3ece0;
-  --overlay-bg-color: rgba(250, 246, 238, 0.92);
+  --popup-secondary-bg-color: #f4efe7;
+  --overlay-bg-color: rgba(252, 248, 243, 0.92);
 
-  --color-surface-lowest: #faf6ee;
-  --color-surface-low: #f3ece0;
-  --color-surface-mid: #ece2d3;
-  --color-surface-high: #e4d9c8;
-  --color-surface-primary-container: #e3ead8;
-  --color-on-primary-container: #3d4c2a;
-  --color-on-surface: #26211b;
+  --color-surface-lowest: #fcf8f3;
+  --color-surface-low: #f4efe7;
+  --color-surface-mid: #ede6dc;
+  --color-surface-high: #e4dcd2;
+  --color-surface-primary-container: #d1dfeb;
+  --color-on-primary-container: #183c41;
+  --color-on-surface: #2f2526;
 
-  --text-primary-color: #26211b;
-  --icon-fill-color: #26211b;
-  --color-muted: #6b6054;
-  --color-gray-40: #cfc1ae;
-  --color-gray-50: #a89988;
-  --color-gray-60: #6b6054;
-  --color-gray-70: #52483e;
-  --color-gray-80: #3a322a;
-  --color-gray-90: #26211b;
+  --text-primary-color: #2f2526;
+  --icon-fill-color: #2f2526;
+  --color-muted: #685c5d;
+  --color-gray-40: #d5cbc0;
+  --color-gray-50: #a89c9d;
+  --color-gray-60: #685c5d;
+  --color-gray-70: #524647;
+  --color-gray-80: #3d3233;
+  --color-gray-90: #2f2526;
 
-  --color-primary: #4d5e36;
-  --color-primary-darker: #3d4c2a;
-  --color-primary-darkest: #2d381f;
-  --color-primary-light: #e3ead8;
-  --color-primary-light-darker: #d3dec4;
-  --color-primary-hover: #3d4c2a;
-  --color-brand-hover: #3d4c2a;
-  --color-brand-active: #2d381f;
+  --color-primary: #183c41;
+  --color-primary-darker: #112d31;
+  --color-primary-darkest: #0b1f22;
+  --color-primary-light: #d1dfeb;
+  --color-primary-light-darker: #bfd2e2;
+  --color-primary-hover: #112d31;
+  --color-brand-hover: #112d31;
+  --color-brand-active: #0b1f22;
 
-  --color-selection: #c2763e;
-  --focus-highlight-color: #c2763e;
-  --link-color: #4d5e36;
+  --color-selection: #183c41;
+  --focus-highlight-color: #183c41;
+  --link-color: #183c41;
 
-  --default-border-color: #e4d9c8;
-  --dialog-border-color: #e4d9c8;
-  --button-gray-1: #efe7da;
-  --button-gray-2: #e6dccb;
-  --button-gray-3: #d9cbb6;
-  --button-hover-bg: #ebe2d3;
-  --button-active-bg: #e3ead8;
-  --button-active-border: #4d5e36;
+  --default-border-color: #e4dcd2;
+  --dialog-border-color: #e4dcd2;
+  --button-gray-1: #ede6dc;
+  --button-gray-2: #e4dcd2;
+  --button-gray-3: #d5cbc0;
+  --button-hover-bg: #ede6dc;
+  --button-active-bg: #d1dfeb;
+  --button-active-border: #183c41;
   --input-bg-color: #fffdf9;
-  --input-border-color: #d6c8b4;
-  --input-hover-bg-color: #f3ece0;
-  --input-label-color: #52483e;
+  --input-border-color: #d5cbc0;
+  --input-hover-bg-color: #f4efe7;
+  --input-label-color: #524647;
 
-  --shadow-island: 0 4px 18px rgba(38, 33, 27, 0.07), 0 0 0 1px rgba(38, 33, 27, 0.06);
+  --shadow-island: 0 4px 18px rgba(24, 60, 65, 0.08), 0 0 0 1px rgba(47, 37, 38, 0.07);
 }
 
 [data-cora-canvas] .excalidraw.theme--dark {
-  /* Cora Codes Ethereal Dark Palette: twilight umber #161410 / #201C16 / #27221B, ivory #F7F1E5, luminous amber #D4955A, sage moss #869B65 */
-  --default-bg-color: #161410;
-  --island-bg-color: #201c16;
-  --popup-bg-color: #27221b;
-  --popup-secondary-bg-color: #201c16;
-  --overlay-bg-color: rgba(22, 20, 16, 0.92);
+  /* Cora Codes Dark Palette: Tinta #1A1415 / #231B1C / #2F2526, Linho #FCF8F3, lifted Petróleo #5299A3, Pêssego #FFC3A9 */
+  --default-bg-color: #1a1415;
+  --island-bg-color: #231b1c;
+  --popup-bg-color: #2f2526;
+  --popup-secondary-bg-color: #231b1c;
+  --overlay-bg-color: rgba(26, 20, 21, 0.92);
 
-  --color-surface-lowest: #110f0c;
-  --color-surface-low: #201c16;
-  --color-surface-mid: #27221b;
-  --color-surface-high: #312b22;
-  --color-surface-primary-container: #382c1f;
-  --color-on-primary-container: #f7f1e5;
-  --color-on-surface: #f7f1e5;
+  --color-surface-lowest: #140f10;
+  --color-surface-low: #231b1c;
+  --color-surface-mid: #2f2526;
+  --color-surface-high: #382d2e;
+  --color-surface-primary-container: #1f3b40;
+  --color-on-primary-container: #fcf8f3;
+  --color-on-surface: #fcf8f3;
 
-  --text-primary-color: #f7f1e5;
-  --icon-fill-color: #f7f1e5;
-  --color-muted: #aea393;
-  --color-gray-40: #594f43;
-  --color-gray-50: #75695b;
-  --color-gray-60: #aea393;
-  --color-gray-70: #c8bfb1;
-  --color-gray-80: #e2dad0;
-  --color-gray-90: #f7f1e5;
+  --text-primary-color: #fcf8f3;
+  --icon-fill-color: #fcf8f3;
+  --color-muted: #b9adae;
+  --color-gray-40: #5c4e4f;
+  --color-gray-50: #786a6b;
+  --color-gray-60: #b9adae;
+  --color-gray-70: #cfc4c5;
+  --color-gray-80: #e7dedf;
+  --color-gray-90: #fcf8f3;
 
-  --color-primary: #d4955a;
-  --color-primary-darker: #c27d44;
-  --color-primary-darkest: #9e6130;
-  --color-primary-light: #382c1f;
-  --color-primary-light-darker: #2d2318;
-  --color-primary-hover: #e2a972;
-  --color-brand-hover: #e2a972;
-  --color-brand-active: #869b65;
+  --color-primary: #5299a3;
+  --color-primary-darker: #3d7f88;
+  --color-primary-darkest: #295e66;
+  --color-primary-light: #1f3b40;
+  --color-primary-light-darker: #183034;
+  --color-primary-hover: #64acb6;
+  --color-brand-hover: #64acb6;
+  --color-brand-active: #ffc3a9;
 
-  --color-selection: #d4955a;
-  --focus-highlight-color: #d4955a;
-  --link-color: #d4955a;
+  --color-selection: #ffc3a9;
+  --focus-highlight-color: #5299a3;
+  --link-color: #5299a3;
 
-  --default-border-color: #332c23;
-  --dialog-border-color: #332c23;
-  --button-gray-1: #27221b;
-  --button-gray-2: #312b22;
-  --button-gray-3: #3d352a;
-  --button-hover-bg: #312b22;
-  --button-active-bg: #382c1f;
-  --button-active-border: #d4955a;
-  --input-bg-color: #161410;
-  --input-border-color: #42392e;
-  --input-hover-bg-color: #201c16;
-  --input-label-color: #d7cec0;
+  --default-border-color: #382d2e;
+  --dialog-border-color: #382d2e;
+  --button-gray-1: #2f2526;
+  --button-gray-2: #382d2e;
+  --button-gray-3: #483b3c;
+  --button-hover-bg: #382d2e;
+  --button-active-bg: #1f3b40;
+  --button-active-border: #5299a3;
+  --input-bg-color: #1a1415;
+  --input-border-color: #483b3c;
+  --input-hover-bg-color: #231b1c;
+  --input-label-color: #ded5d6;
 
-  --shadow-island: 0 8px 24px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(247, 241, 229, 0.07);
+  --shadow-island: 0 8px 24px rgba(8, 16, 18, 0.44), 0 0 0 1px rgba(252, 248, 243, 0.08);
 }
 
 [data-cora-canvas] .excalidraw .App-menu_top__left {

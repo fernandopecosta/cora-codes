@@ -21,6 +21,7 @@ import {
   BuildCommandFailedError,
   readWorkspaceConfig,
   createBuildConfig,
+  DesktopDmgBackgroundSourceMissingError,
   DESKTOP_FILE_EXCLUSIONS,
   packWindowsServerAsar,
   pruneOnnxBindings,
@@ -29,6 +30,7 @@ import {
   resolveMacWebAuthnEntitlements,
   resolveMacPasskeySigningConfiguration,
   resolveMergedStageDependencies,
+  stageDesktopDmgBackground,
   StagePackageMutationOutsideStageError,
   stageWslRuntimeArchive,
   validateLinuxPackagedPayload,
@@ -351,15 +353,15 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
       assert.deepStrictEqual(release.publish, [
         {
           provider: "github",
-          owner: "pingdotgg",
-          repo: "t3code",
+          owner: "coracodes",
+          repo: "cora-codes",
           releaseType: "release",
         },
       ]);
     }).pipe(
       Effect.provide(
         ConfigProvider.layer(
-          ConfigProvider.fromEnv({ env: { GITHUB_REPOSITORY: "pingdotgg/t3code" } }),
+          ConfigProvider.fromEnv({ env: { GITHUB_REPOSITORY: "coracodes/cora-codes" } }),
         ),
       ),
     ),
@@ -409,7 +411,7 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
     }).pipe(
       Effect.provide(
         ConfigProvider.layer(
-          ConfigProvider.fromEnv({ env: { GITHUB_REPOSITORY: "pingdotgg/t3code" } }),
+          ConfigProvider.fromEnv({ env: { GITHUB_REPOSITORY: "coracodes/cora-codes" } }),
         ),
       ),
     ),
@@ -897,7 +899,7 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
     });
 
     assert.deepStrictEqual(configuration, {
-      appId: "com.t3tools.t3code",
+      appId: "com.coracodes.desktop",
       teamId: "ABC1234567",
       rpDomains: ["example.clerk.accounts.dev"],
       provisioningProfilePath: "/tmp/t3code.provisionprofile",
@@ -920,7 +922,7 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
       "clerk.example.com",
       "example.clerk.accounts.dev",
     ]);
-    assert.include(entitlements, "<string>ABC1234567.com.t3tools.t3code</string>");
+    assert.include(entitlements, "<string>ABC1234567.com.coracodes.desktop</string>");
     assert.include(entitlements, "<string>webcredentials:clerk.example.com</string>");
     assert.include(entitlements, "<string>webcredentials:example.clerk.accounts.dev</string>");
     assert.include(entitlements, "<key>com.apple.security.cs.allow-jit</key>");
@@ -1163,6 +1165,52 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
           "libonnxruntime.1.dylib",
           "onnxruntime_binding.node",
         ]);
+      }),
+    ),
+  );
+
+  it.effect("stages Retina 2x and 1x PNG DMG backgrounds from the 2x PNG master", () =>
+    Effect.scoped(
+      Effect.gen(function* () {
+        const fs = yield* FileSystem.FileSystem;
+        const path = yield* Path.Path;
+        const stageResourcesDir = yield* fs.makeTempDirectoryScoped({
+          prefix: "t3-dmg-bg-test-",
+        });
+        const missingError = yield* Effect.flip(
+          stageDesktopDmgBackground(stageResourcesDir, "latest", false),
+        );
+        assert.instanceOf(missingError, DesktopDmgBackgroundSourceMissingError);
+
+        if ((yield* HostProcess.Platform) !== "darwin") {
+          return;
+        }
+
+        const repoRoot = path.join(import.meta.dirname, "..");
+        const sourceMaster = path.join(
+          repoRoot,
+          "apps/desktop/resources/dmg/dmg-background-latest.png",
+        );
+        const dmgDir = path.join(stageResourcesDir, "dmg");
+        yield* fs.makeDirectory(dmgDir, { recursive: true });
+        yield* fs.copyFile(sourceMaster, path.join(dmgDir, "dmg-background-latest.png"));
+
+        yield* stageDesktopDmgBackground(stageResourcesDir, "latest", false);
+
+        const [masterBytes, staged2xBytes, staged1xBytes] = yield* Effect.all([
+          fs.readFile(sourceMaster),
+          fs.readFile(path.join(dmgDir, "dmg-background-latest@2x.png")),
+          fs.readFile(path.join(dmgDir, "dmg-background-latest.png")),
+        ]);
+
+        const readPngSize = (bytes: Uint8Array) => {
+          const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+          return { width: view.getUint32(16, false), height: view.getUint32(20, false) };
+        };
+
+        assert.deepStrictEqual(staged2xBytes, masterBytes);
+        assert.deepStrictEqual(readPngSize(staged2xBytes), { width: 1280, height: 864 });
+        assert.deepStrictEqual(readPngSize(staged1xBytes), { width: 640, height: 432 });
       }),
     ),
   );

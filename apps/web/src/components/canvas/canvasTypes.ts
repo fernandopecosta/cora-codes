@@ -32,5 +32,5 @@ export interface PersistedCanvasScene {
 }
 
 // Excalidraw inverts viewBackgroundColor in dark mode via its canvas theme filter, so
-// storing Cora's Ethereal parchment renders #FAF6EE in light mode and warm twilight umber in dark mode.
-export const CORA_CANVAS_DEFAULT_BG = "#FAF6EE";
+// storing Cora's Linho renders #FCF8F3 in light mode and deep warm Tinta in dark mode.
+export const CORA_CANVAS_DEFAULT_BG = "#FCF8F3";

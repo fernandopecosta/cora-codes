@@ -38,7 +38,9 @@ export function NoProjectsHero() {
                 <CoraEmblem aria-hidden className="ethereal-emblem-halo size-14 rounded-2xl" />
               </div>
               <EmptyTitle>
-                <T>Build software and marketing apps with Cora Codes</T>
+                <span className="font-serif font-normal tracking-tight">
+                  <T>Build software and marketing apps with Cora Codes</T>
+                </span>
               </EmptyTitle>
               <EmptyDescription>
                 {scratchTargetEnvironmentId === null

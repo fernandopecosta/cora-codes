@@ -34,7 +34,7 @@ export const STARTER_RECIPES: ReadonlyArray<StarterRecipe> = [
     description: msg("Hero, benefits, social proof, FAQ, and CTA with Cora tokens."),
     action: "prompt",
     promptPt: [
-      "Crie uma Landing Page de Campanha responsiva usando o sistema de design Ethereal da Cora Codes (pergaminho #FAF6EE, linho #F3ECE0, umber #26211B, musgo #4D5E36, âmbar terracota #C2763E, pólen dourado #D9A74A).",
+      "Crie uma Landing Page de Campanha responsiva usando a paleta oficial da Cora Codes (Linho #FCF8F3, Névoa #D1DFEB, Pêssego #FFC3A9, Petróleo #183C41, Tinta #2F2526).",
       "",
       "Inclua as seguintes seções:",
       "1. Hero com headline clara, subtítulo focado em valor e CTA principal",
@@ -46,7 +46,7 @@ export const STARTER_RECIPES: ReadonlyArray<StarterRecipe> = [
       "Antes de implementar, me pergunte rapidamente qual é o produto/oferta e o público-alvo se ainda não estiver claro.",
     ].join("\n"),
     promptEn: [
-      "Build a responsive Campaign Landing Page using Cora Codes' Ethereal design tokens (parchment #FAF6EE, linen #F3ECE0, umber #26211B, moss olive #4D5E36, amber terracotta #C2763E, golden pollen #D9A74A).",
+      "Build a responsive Campaign Landing Page using the official Cora Codes palette (Linho #FCF8F3, Névoa #D1DFEB, Pêssego #FFC3A9, Petróleo #183C41, Tinta #2F2526).",
       "",
       "Include these sections:",
       "1. Hero with a clear headline, value-driven subtitle, and primary CTA",

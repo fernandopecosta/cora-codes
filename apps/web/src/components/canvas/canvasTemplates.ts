@@ -49,14 +49,14 @@ export const CANVAS_TEMPLATES: ReadonlyArray<CanvasTemplateDefinition> = [
   },
 ];
 
-// Cora Ethereal brand strokes and soft warm fills so starter diagrams match the workspace palette.
-const STROKE_GRAFITE = "#26211B";
-const STROKE_AZUL = "#4D5E36";
-const STROKE_CARVALHO = "#A86230";
-const FILL_AREIA = "#F3ECE0";
-const FILL_AZUL_SOFT = "#E5ECE0";
-const FILL_CARVALHO_SOFT = "#F6E7D8";
-const FILL_CREME = "#FFFDF9";
+// Cora brand strokes and soft fills (Linho, Névoa, Pêssego, Petróleo, Tinta) so starter diagrams stay crisp and readable.
+const STROKE_TINTA = "#2F2526";
+const STROKE_PETROLEO = "#183C41";
+const STROKE_PESSEGO = "#D98A6C";
+const FILL_LINHO_SAND = "#F4EFE7";
+const FILL_NEVOA = "#D1DFEB";
+const FILL_PESSEGO_SOFT = "#FDE8DE";
+const FILL_LINHO = "#FCF8F3";
 
 // System sans-serif guarantees accurate first-frame metrics without webfont clipping races.
 const TEMPLATE_FONT_FAMILY = FONT_FAMILY.Helvetica;
@@ -72,7 +72,7 @@ function buildMarketingCampaignSkeleton(resolve: MessageResolver): CanvasElement
       fontSize: 24,
       fontFamily: TEMPLATE_FONT_FAMILY,
       autoResize: true,
-      strokeColor: STROKE_AZUL,
+      strokeColor: STROKE_PETROLEO,
     },
     {
       type: "rectangle",
@@ -81,15 +81,15 @@ function buildMarketingCampaignSkeleton(resolve: MessageResolver): CanvasElement
       y: 112,
       width: 320,
       height: 164,
-      backgroundColor: FILL_AZUL_SOFT,
-      strokeColor: STROKE_AZUL,
+      backgroundColor: FILL_NEVOA,
+      strokeColor: STROKE_PETROLEO,
       fillStyle: "solid",
       roundness: { type: 3 },
       label: {
         text: resolve(msg("1. Goal\nMain objective, deadline,\nand expected outcome")),
         fontSize: 15,
         fontFamily: TEMPLATE_FONT_FAMILY,
-        strokeColor: STROKE_GRAFITE,
+        strokeColor: STROKE_TINTA,
       },
     },
     {
@@ -99,15 +99,15 @@ function buildMarketingCampaignSkeleton(resolve: MessageResolver): CanvasElement
       y: 112,
       width: 320,
       height: 164,
-      backgroundColor: FILL_AREIA,
-      strokeColor: STROKE_GRAFITE,
+      backgroundColor: FILL_LINHO_SAND,
+      strokeColor: STROKE_TINTA,
       fillStyle: "solid",
       roundness: { type: 3 },
       label: {
         text: resolve(msg("2. Audience / Persona\nWho we want to reach,\npain points, and needs")),
         fontSize: 15,
         fontFamily: TEMPLATE_FONT_FAMILY,
-        strokeColor: STROKE_GRAFITE,
+        strokeColor: STROKE_TINTA,
       },
     },
     {
@@ -117,15 +117,15 @@ function buildMarketingCampaignSkeleton(resolve: MessageResolver): CanvasElement
       y: 112,
       width: 320,
       height: 164,
-      backgroundColor: FILL_CARVALHO_SOFT,
-      strokeColor: STROKE_CARVALHO,
+      backgroundColor: FILL_PESSEGO_SOFT,
+      strokeColor: STROKE_PESSEGO,
       fillStyle: "solid",
       roundness: { type: 3 },
       label: {
         text: resolve(msg("3. Core Message\nValue proposition, hook,\nand tone of voice")),
         fontSize: 15,
         fontFamily: TEMPLATE_FONT_FAMILY,
-        strokeColor: STROKE_GRAFITE,
+        strokeColor: STROKE_TINTA,
       },
     },
     // Serpentine row 2 (right to left) keeps every connector short and orthogonal with clear space.
@@ -136,15 +136,15 @@ function buildMarketingCampaignSkeleton(resolve: MessageResolver): CanvasElement
       y: 426,
       width: 320,
       height: 164,
-      backgroundColor: FILL_AREIA,
-      strokeColor: STROKE_GRAFITE,
+      backgroundColor: FILL_LINHO_SAND,
+      strokeColor: STROKE_TINTA,
       fillStyle: "solid",
       roundness: { type: 3 },
       label: {
         text: resolve(msg("4. Channels\nInstagram, LinkedIn, Email,\nPaid Media, and Partners")),
         fontSize: 15,
         fontFamily: TEMPLATE_FONT_FAMILY,
-        strokeColor: STROKE_GRAFITE,
+        strokeColor: STROKE_TINTA,
       },
     },
     {
@@ -154,15 +154,15 @@ function buildMarketingCampaignSkeleton(resolve: MessageResolver): CanvasElement
       y: 426,
       width: 320,
       height: 164,
-      backgroundColor: FILL_AZUL_SOFT,
-      strokeColor: STROKE_AZUL,
+      backgroundColor: FILL_NEVOA,
+      strokeColor: STROKE_PETROLEO,
       fillStyle: "solid",
       roundness: { type: 3 },
       label: {
         text: resolve(msg("5. Landing Page\nHero, benefits, social\nproof, and lead form")),
         fontSize: 15,
         fontFamily: TEMPLATE_FONT_FAMILY,
-        strokeColor: STROKE_GRAFITE,
+        strokeColor: STROKE_TINTA,
       },
     },
     {
@@ -172,15 +172,15 @@ function buildMarketingCampaignSkeleton(resolve: MessageResolver): CanvasElement
       y: 426,
       width: 320,
       height: 164,
-      backgroundColor: FILL_CARVALHO_SOFT,
-      strokeColor: STROKE_CARVALHO,
+      backgroundColor: FILL_PESSEGO_SOFT,
+      strokeColor: STROKE_PESSEGO,
       fillStyle: "solid",
       roundness: { type: 3 },
       label: {
         text: resolve(msg("6. KPIs\nCTR, conversion rate, CAC,\nand qualified lead target")),
         fontSize: 15,
         fontFamily: TEMPLATE_FONT_FAMILY,
-        strokeColor: STROKE_GRAFITE,
+        strokeColor: STROKE_TINTA,
       },
     },
     {
@@ -194,7 +194,7 @@ function buildMarketingCampaignSkeleton(resolve: MessageResolver): CanvasElement
         [0, 0],
         [82, 0],
       ],
-      strokeColor: STROKE_AZUL,
+      strokeColor: STROKE_PETROLEO,
       start: { id: "mc-goal" },
       end: { id: "mc-persona" },
     },
@@ -209,7 +209,7 @@ function buildMarketingCampaignSkeleton(resolve: MessageResolver): CanvasElement
         [0, 0],
         [82, 0],
       ],
-      strokeColor: STROKE_AZUL,
+      strokeColor: STROKE_PETROLEO,
       start: { id: "mc-persona" },
       end: { id: "mc-message" },
     },
@@ -224,14 +224,14 @@ function buildMarketingCampaignSkeleton(resolve: MessageResolver): CanvasElement
         [0, 0],
         [0, 142],
       ],
-      strokeColor: STROKE_CARVALHO,
+      strokeColor: STROKE_PESSEGO,
       start: { id: "mc-message" },
       end: { id: "mc-channels" },
       label: {
         text: resolve(msg("Distribution")),
         fontSize: 13,
         fontFamily: TEMPLATE_FONT_FAMILY,
-        strokeColor: STROKE_GRAFITE,
+        strokeColor: STROKE_TINTA,
       },
     },
     {
@@ -245,7 +245,7 @@ function buildMarketingCampaignSkeleton(resolve: MessageResolver): CanvasElement
         [0, 0],
         [-82, 0],
       ],
-      strokeColor: STROKE_AZUL,
+      strokeColor: STROKE_PETROLEO,
       start: { id: "mc-channels" },
       end: { id: "mc-landing" },
     },
@@ -260,7 +260,7 @@ function buildMarketingCampaignSkeleton(resolve: MessageResolver): CanvasElement
         [0, 0],
         [-82, 0],
       ],
-      strokeColor: STROKE_AZUL,
+      strokeColor: STROKE_PETROLEO,
       start: { id: "mc-landing" },
       end: { id: "mc-kpis" },
     },
@@ -277,8 +277,8 @@ function buildLandingWireframeSkeleton(resolve: MessageResolver): CanvasElementS
       y: 96,
       width: 840,
       height: 60,
-      backgroundColor: FILL_AREIA,
-      strokeColor: STROKE_GRAFITE,
+      backgroundColor: FILL_LINHO_SAND,
+      strokeColor: STROKE_TINTA,
       fillStyle: "solid",
       roundness: { type: 3 },
       label: {
@@ -287,7 +287,7 @@ function buildLandingWireframeSkeleton(resolve: MessageResolver): CanvasElementS
         ),
         fontSize: 14,
         fontFamily: TEMPLATE_FONT_FAMILY,
-        strokeColor: STROKE_GRAFITE,
+        strokeColor: STROKE_TINTA,
       },
     },
     {
@@ -297,8 +297,8 @@ function buildLandingWireframeSkeleton(resolve: MessageResolver): CanvasElementS
       y: 180,
       width: 840,
       height: 184,
-      backgroundColor: FILL_AZUL_SOFT,
-      strokeColor: STROKE_AZUL,
+      backgroundColor: FILL_NEVOA,
+      strokeColor: STROKE_PETROLEO,
       fillStyle: "solid",
       roundness: { type: 3 },
       label: {
@@ -309,7 +309,7 @@ function buildLandingWireframeSkeleton(resolve: MessageResolver): CanvasElementS
         ),
         fontSize: 15,
         fontFamily: TEMPLATE_FONT_FAMILY,
-        strokeColor: STROKE_GRAFITE,
+        strokeColor: STROKE_TINTA,
       },
     },
     {
@@ -319,15 +319,15 @@ function buildLandingWireframeSkeleton(resolve: MessageResolver): CanvasElementS
       y: 388,
       width: 264,
       height: 148,
-      backgroundColor: FILL_CREME,
-      strokeColor: STROKE_GRAFITE,
+      backgroundColor: FILL_LINHO,
+      strokeColor: STROKE_TINTA,
       fillStyle: "solid",
       roundness: { type: 3 },
       label: {
         text: resolve(msg("Benefit 1\nPractical gain\nfor the customer")),
         fontSize: 15,
         fontFamily: TEMPLATE_FONT_FAMILY,
-        strokeColor: STROKE_GRAFITE,
+        strokeColor: STROKE_TINTA,
       },
     },
     {
@@ -337,15 +337,15 @@ function buildLandingWireframeSkeleton(resolve: MessageResolver): CanvasElementS
       y: 388,
       width: 264,
       height: 148,
-      backgroundColor: FILL_CREME,
-      strokeColor: STROKE_GRAFITE,
+      backgroundColor: FILL_LINHO,
+      strokeColor: STROKE_TINTA,
       fillStyle: "solid",
       roundness: { type: 3 },
       label: {
         text: resolve(msg("Benefit 2\nWhat sets Cora\napart")),
         fontSize: 15,
         fontFamily: TEMPLATE_FONT_FAMILY,
-        strokeColor: STROKE_GRAFITE,
+        strokeColor: STROKE_TINTA,
       },
     },
     {
@@ -355,15 +355,15 @@ function buildLandingWireframeSkeleton(resolve: MessageResolver): CanvasElementS
       y: 388,
       width: 264,
       height: 148,
-      backgroundColor: FILL_CREME,
-      strokeColor: STROKE_GRAFITE,
+      backgroundColor: FILL_LINHO,
+      strokeColor: STROKE_TINTA,
       fillStyle: "solid",
       roundness: { type: 3 },
       label: {
         text: resolve(msg("Benefit 3\nMeasurable result\nwith zero friction")),
         fontSize: 15,
         fontFamily: TEMPLATE_FONT_FAMILY,
-        strokeColor: STROKE_GRAFITE,
+        strokeColor: STROKE_TINTA,
       },
     },
     {
@@ -373,15 +373,15 @@ function buildLandingWireframeSkeleton(resolve: MessageResolver): CanvasElementS
       y: 560,
       width: 840,
       height: 112,
-      backgroundColor: FILL_AREIA,
-      strokeColor: STROKE_GRAFITE,
+      backgroundColor: FILL_LINHO_SAND,
+      strokeColor: STROKE_TINTA,
       fillStyle: "solid",
       roundness: { type: 3 },
       label: {
         text: resolve(msg("SOCIAL PROOF\nReal testimonials • Customer metrics • Trust badges")),
         fontSize: 15,
         fontFamily: TEMPLATE_FONT_FAMILY,
-        strokeColor: STROKE_GRAFITE,
+        strokeColor: STROKE_TINTA,
       },
     },
     {
@@ -391,15 +391,15 @@ function buildLandingWireframeSkeleton(resolve: MessageResolver): CanvasElementS
       y: 696,
       width: 500,
       height: 140,
-      backgroundColor: FILL_CREME,
-      strokeColor: STROKE_GRAFITE,
+      backgroundColor: FILL_LINHO,
+      strokeColor: STROKE_TINTA,
       fillStyle: "solid",
       roundness: { type: 3 },
       label: {
         text: resolve(msg("OFFER & FAQ\nKey questions, guarantee,\nand plan details")),
         fontSize: 15,
         fontFamily: TEMPLATE_FONT_FAMILY,
-        strokeColor: STROKE_GRAFITE,
+        strokeColor: STROKE_TINTA,
       },
     },
     {
@@ -409,15 +409,15 @@ function buildLandingWireframeSkeleton(resolve: MessageResolver): CanvasElementS
       y: 696,
       width: 316,
       height: 140,
-      backgroundColor: FILL_CARVALHO_SOFT,
-      strokeColor: STROKE_CARVALHO,
+      backgroundColor: FILL_PESSEGO_SOFT,
+      strokeColor: STROKE_PESSEGO,
       fillStyle: "solid",
       roundness: { type: 3 },
       label: {
         text: resolve(msg("FINAL CTA\nReady to get started?\n[ Create free account ]")),
         fontSize: 15,
         fontFamily: TEMPLATE_FONT_FAMILY,
-        strokeColor: STROKE_GRAFITE,
+        strokeColor: STROKE_TINTA,
       },
     },
     {
@@ -453,7 +453,7 @@ function buildSoftwareArchitectureSkeleton(resolve: MessageResolver): CanvasElem
       fontSize: 24,
       fontFamily: TEMPLATE_FONT_FAMILY,
       autoResize: true,
-      strokeColor: STROKE_AZUL,
+      strokeColor: STROKE_PETROLEO,
     },
     {
       type: "rectangle",
@@ -462,15 +462,15 @@ function buildSoftwareArchitectureSkeleton(resolve: MessageResolver): CanvasElem
       y: 132,
       width: 300,
       height: 164,
-      backgroundColor: FILL_AZUL_SOFT,
-      strokeColor: STROKE_AZUL,
+      backgroundColor: FILL_NEVOA,
+      strokeColor: STROKE_PETROLEO,
       fillStyle: "solid",
       roundness: { type: 3 },
       label: {
         text: resolve(msg("Frontend / Web\nReact UI, forms, state,\nand user flows")),
         fontSize: 15,
         fontFamily: TEMPLATE_FONT_FAMILY,
-        strokeColor: STROKE_GRAFITE,
+        strokeColor: STROKE_TINTA,
       },
     },
     {
@@ -480,15 +480,15 @@ function buildSoftwareArchitectureSkeleton(resolve: MessageResolver): CanvasElem
       y: 132,
       width: 300,
       height: 164,
-      backgroundColor: FILL_AREIA,
-      strokeColor: STROKE_GRAFITE,
+      backgroundColor: FILL_LINHO_SAND,
+      strokeColor: STROKE_TINTA,
       fillStyle: "solid",
       roundness: { type: 3 },
       label: {
         text: resolve(msg("API / Services\nBusiness logic, auth,\nand endpoints")),
         fontSize: 15,
         fontFamily: TEMPLATE_FONT_FAMILY,
-        strokeColor: STROKE_GRAFITE,
+        strokeColor: STROKE_TINTA,
       },
     },
     {
@@ -498,15 +498,15 @@ function buildSoftwareArchitectureSkeleton(resolve: MessageResolver): CanvasElem
       y: 64,
       width: 300,
       height: 148,
-      backgroundColor: FILL_CARVALHO_SOFT,
-      strokeColor: STROKE_CARVALHO,
+      backgroundColor: FILL_PESSEGO_SOFT,
+      strokeColor: STROKE_PESSEGO,
       fillStyle: "solid",
       roundness: { type: 3 },
       label: {
         text: resolve(msg("Database\nCore entities, indexes,\nand persistence")),
         fontSize: 15,
         fontFamily: TEMPLATE_FONT_FAMILY,
-        strokeColor: STROKE_GRAFITE,
+        strokeColor: STROKE_TINTA,
       },
     },
     {
@@ -516,15 +516,15 @@ function buildSoftwareArchitectureSkeleton(resolve: MessageResolver): CanvasElem
       y: 256,
       width: 300,
       height: 148,
-      backgroundColor: FILL_CREME,
-      strokeColor: STROKE_GRAFITE,
+      backgroundColor: FILL_LINHO,
+      strokeColor: STROKE_TINTA,
       fillStyle: "solid",
       roundness: { type: 3 },
       label: {
         text: resolve(msg("External Integrations\nWebhooks, email,\npayments, and APIs")),
         fontSize: 15,
         fontFamily: TEMPLATE_FONT_FAMILY,
-        strokeColor: STROKE_GRAFITE,
+        strokeColor: STROKE_TINTA,
       },
     },
     {
@@ -534,8 +534,8 @@ function buildSoftwareArchitectureSkeleton(resolve: MessageResolver): CanvasElem
       y: 356,
       width: 720,
       height: 104,
-      backgroundColor: FILL_CREME,
-      strokeColor: STROKE_CARVALHO,
+      backgroundColor: FILL_LINHO,
+      strokeColor: STROKE_PESSEGO,
       fillStyle: "solid",
       roundness: { type: 3 },
       label: {
@@ -544,7 +544,7 @@ function buildSoftwareArchitectureSkeleton(resolve: MessageResolver): CanvasElem
         ),
         fontSize: 14,
         fontFamily: TEMPLATE_FONT_FAMILY,
-        strokeColor: STROKE_GRAFITE,
+        strokeColor: STROKE_TINTA,
       },
     },
     {
@@ -558,7 +558,7 @@ function buildSoftwareArchitectureSkeleton(resolve: MessageResolver): CanvasElem
         [0, 0],
         [112, 0],
       ],
-      strokeColor: STROKE_AZUL,
+      strokeColor: STROKE_PETROLEO,
       start: { id: "arch-frontend" },
       end: { id: "arch-api" },
       label: {
@@ -566,7 +566,7 @@ function buildSoftwareArchitectureSkeleton(resolve: MessageResolver): CanvasElem
         text: "HTTP / WS",
         fontSize: 13,
         fontFamily: TEMPLATE_FONT_FAMILY,
-        strokeColor: STROKE_GRAFITE,
+        strokeColor: STROKE_TINTA,
       },
     },
     {
@@ -580,14 +580,14 @@ function buildSoftwareArchitectureSkeleton(resolve: MessageResolver): CanvasElem
         [0, 0],
         [132, -46],
       ],
-      strokeColor: STROKE_CARVALHO,
+      strokeColor: STROKE_PESSEGO,
       start: { id: "arch-api" },
       end: { id: "arch-db" },
       label: {
         text: resolve(msg("Queries")),
         fontSize: 13,
         fontFamily: TEMPLATE_FONT_FAMILY,
-        strokeColor: STROKE_GRAFITE,
+        strokeColor: STROKE_TINTA,
       },
     },
     {
@@ -601,14 +601,14 @@ function buildSoftwareArchitectureSkeleton(resolve: MessageResolver): CanvasElem
         [0, 0],
         [132, 86],
       ],
-      strokeColor: STROKE_GRAFITE,
+      strokeColor: STROKE_TINTA,
       start: { id: "arch-api" },
       end: { id: "arch-integrations" },
       label: {
         text: resolve(msg("Events")),
         fontSize: 13,
         fontFamily: TEMPLATE_FONT_FAMILY,
-        strokeColor: STROKE_GRAFITE,
+        strokeColor: STROKE_TINTA,
       },
     },
   ];
