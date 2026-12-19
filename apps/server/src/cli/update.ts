@@ -9,6 +9,11 @@ import {
   updateFeedFileName,
   type CliReleaseChannel,
 } from "@t3tools/shared/cliRelease";
+import {
+  CORA_UPDATE_FEED_URL_ENV,
+  isBlockedUpstreamUpdateTarget,
+  normalizeForkUpdateFeedUrl,
+} from "@t3tools/shared/forkUpdateGuard";
 import * as Console from "effect/Console";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -597,8 +602,16 @@ export const runUpdate = Effect.fn("cli.update.run")(function* (input: {
     }
   }
 
-  const releaseBaseUrl =
-    mirror?.feedUrl ?? (environment[CLI_RELEASE_BASE_URL_ENV]?.trim() || undefined);
+  const rawReleaseBaseUrl =
+    mirror?.feedUrl ??
+    normalizeForkUpdateFeedUrl(environment[CORA_UPDATE_FEED_URL_ENV]) ??
+    (environment[CLI_RELEASE_BASE_URL_ENV]?.trim() || undefined);
+  if (isBlockedUpstreamUpdateTarget(rawReleaseBaseUrl)) {
+    return yield* new CliUpdateError({
+      reason: "Blocked upstream T3 update URL. Configure a Cora Codes release feed instead.",
+    });
+  }
+  const releaseBaseUrl = rawReleaseBaseUrl;
   const runtime = yield* ensurePinnedRuntimeInstalled({
     onProgress: progress.report,
     baseDir: input.baseDir,

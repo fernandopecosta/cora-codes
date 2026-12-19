@@ -1,0 +1,20 @@
+{
+  "presets": [
+    {
+      "id": "context7",
+      "name": "Context7 Docs",
+      "description": "Documentação atualizada de bibliotecas e frameworks diretamente para os agentes.",
+      "category": "engineering",
+      "transport": "http",
+      "url": "https://mcp.context7.com/mcp"
+    },
+    {
+      "id": "github-mcp",
+      "name": "GitHub (Remote MCP)",
+      "description": "Acesse repositórios, issues e pull requests da organização via servidor MCP oficial do GitHub.",
+      "category": "engineering",
+      "transport": "http",
+      "url": "https://api.githubcopilot.com/mcp/"
+    }
+  ]
+}

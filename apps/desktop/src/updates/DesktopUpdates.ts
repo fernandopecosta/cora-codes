@@ -15,6 +15,11 @@ import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
+import {
+  FORK_REPOSITORY_NAME,
+  FORK_REPOSITORY_OWNER,
+  isBlockedUpstreamGitHubFeed,
+} from "@t3tools/shared/forkUpdateGuard";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import * as Exit from "effect/Exit";
 import * as FileSystem from "effect/FileSystem";
@@ -478,6 +483,13 @@ export const make = Effect.gen(function* () {
           onSome: parseAppUpdateYml,
         }),
       ),
+      Effect.filterOrElse(
+        (parsed) => !(Option.isSome(parsed) && isBlockedUpstreamGitHubFeed(parsed.value)),
+        (parsed) =>
+          logUpdaterWarning("ignoring blocked upstream update feed in app-update.yml", {
+            provider: Option.isSome(parsed) ? parsed.value.provider : undefined,
+          }).pipe(Effect.as(Option.none<AppUpdateYmlConfig>())),
+      ),
     );
 
   // electron-updater uses this marker to install .deb updates with dpkg.
@@ -493,7 +505,10 @@ export const make = Effect.gen(function* () {
 
   const officialFeed = Option.exists(
     appUpdateYmlConfig,
-    (feed) => feed.provider === "github" && feed.owner === "pingdotgg" && feed.repo === "t3code",
+    (feed) =>
+      feed.provider === "github" &&
+      feed.owner === FORK_REPOSITORY_OWNER &&
+      feed.repo === FORK_REPOSITORY_NAME,
   );
   // AUR also unpacks AppImages. Leave system-owned copies to their package manager.
   const userId = yield* HostProcess.UserId;

@@ -1,6 +1,7 @@
 // Scan skills without opening an ACP session and starting its MCP servers.
 
 import type { ServerProviderSkill } from "@t3tools/contracts";
+import { resolveCoraSkillRootsSync } from "@t3tools/shared/coraSkills";
 import * as ByteSize from "effect/ByteSize";
 import { compareEntryNames, resolveEntryType } from "@t3tools/shared/directoryEntries";
 import * as Effect from "effect/Effect";
@@ -266,6 +267,10 @@ const inspectCursorSkills = Effect.fn("inspectCursorSkills")(function* (
   ];
   const roots = [
     ...(cwd ? rootsBelow(cwd, "project") : []),
+    ...resolveCoraSkillRootsSync(environment, { homeDirectory: userHome }).map((root) => ({
+      directory: root.directory,
+      scope: "user" as const,
+    })),
     ...rootsBelow(userHome, "user"),
     // Cursor syncs its built-in skills here; same-named user and project skills win.
     { directory: path.join(userHome, ".cursor", "skills-cursor"), scope: "system" as const },

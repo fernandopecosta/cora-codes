@@ -9,6 +9,14 @@
       "types": "./src/formatBytes.ts",
       "import": "./src/formatBytes.ts"
     },
+    "./forkUpdateGuard": {
+      "types": "./src/forkUpdateGuard.ts",
+      "import": "./src/forkUpdateGuard.ts"
+    },
+    "./coraSkills": {
+      "types": "./src/coraSkills.ts",
+      "import": "./src/coraSkills.ts"
+    },
     "./messageTimestamp": {
       "types": "./src/messageTimestamp.ts",
       "import": "./src/messageTimestamp.ts"

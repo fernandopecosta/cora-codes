@@ -1,4 +1,5 @@
 import type { ClaudeSettings, ServerProviderSkill } from "@t3tools/contracts";
+import { resolveCoraSkillRootsSync } from "@t3tools/shared/coraSkills";
 import { directoryCandidateNames } from "@t3tools/shared/directoryEntries";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -951,6 +952,10 @@ export const discoverClaudeSkills = Effect.fn("discoverClaudeSkills")(function* 
       : []),
     { directory: path.join(configDirPath, "skills"), scope: "user" },
     ...(cwd ? [{ directory: path.join(cwd, ".claude", "skills"), scope: "project" as const }] : []),
+    ...resolveCoraSkillRootsSync(env).map((root) => ({
+      directory: root.directory,
+      scope: "user" as const,
+    })),
     ...claudeLaunchArgDirectories(config.launchArgs)
       .filter((directory) => directory && (cwd || path.isAbsolute(directory)))
       .map((directory) => ({

@@ -13101,13 +13101,40 @@
   "923433741e1c10a2": "Połączono",
   "55deb73d09aefc3a": "Oczekiwanie na zatwierdzenie…",
   "54749e4dbf685fcb": "Ponowne łączenie…",
+  "3d21e9115ddf0a35": ["Added ", ["name"]],
+  "fbf18f4735f099c5": "Company tool presets",
+  "91aa2d90cea3b724": "Pre-configured MCP servers curated by your team in cora/mcp-presets.json.",
+  "19d4b890532a5103": "Added",
   "26b18aa862eed7a1": "Starter templates",
   "384e61702f5d00db": "Starter template category",
   "b3606372195a4a04": "Marketing & Content",
   "181c701753312502": "Software & Product",
+  "7c017ecb2647a53b": "Company Skills",
+  "bc8a80b073b7c898": "Synced",
+  "9d05421baf6e6d4b": "Local",
+  "bf1eaad21319e24e": "Team",
+  "0a3db182f6066b28": "Company skills",
   "1eb5af3e6f05d3d8": "Start from a recipe",
+  "24ff6e2760fd26d8": "Sync",
   "2dbffd4208d55198": "Marketing & Content",
   "88bf208d67dbcb6e": "Software & Product",
+  "ea3fdd783438e7ec": "Company Skills",
+  "047143d29f3c03d7": [
+    "No company skills found yet. Add skills under ",
+    {
+      "t": "code",
+      "i": 1,
+      "c": "cora/skills/"
+    },
+    " or set",
+    " ",
+    {
+      "t": "code",
+      "i": 2,
+      "c": "CORA_SKILLS_REPO_URL"
+    },
+    " to sync a team repository."
+  ],
   "1fa1acf0d082b069": "Switch to Advanced mode to reveal Git branches, worktrees, diffs, terminal drawers, and developer controls.",
   "8deee6d5754dd0fc": "Switch to Simple mode for a calmer workspace focused on conversations, projects, and the Infinite Canvas.",
   "356d3ab378b9bd2f": "Workspace mode",
@@ -19150,7 +19177,6 @@
   "bfe8496c33b2169d": "Kompaktowanie w tle",
   "09657fe22adcb665": "Agenci łączą się z serwerami HTTP MCP przez Cora Codes, który się na nich loguje i trzyma logowanie poza konfiguracją agenta. Serwery zalogowane gdzie indziej logują się tu ponownie. Otwarte wątki przełączają się po ponownym uruchomieniu agenta.",
   "889c35cc22f62748": "Brama MCP",
-  "a9a30551ce8c448f": "Hosty urządzeń Simlock",
   "7a5a94d823c894be": "Na Macu nowe worktree są klonowane z checkoutu przechowywanego w folderze katalogu domowego Cora Codes, zamiast zapisywać każdy plik po kolei. Gdy nie jest to możliwe, używany jest zwykły checkout gita. Wyłączenie usuwa ten cache.",
   "eaa192350a5a77de": "Szybki checkout worktree",
   "c883c4e2a030429c": "Wybrane komputery używają różnych trybów informacji zwrotnej agentów.",
@@ -19164,24 +19190,6 @@
       "c": "Udostępnianie i dostęp"
     },
     ". Wyłączenie kończy wszystkie linki gości."
-  ],
-  "ba3258e05a6b54c8": [
-    "Pozwól panelowi urządzeń dzierżawić symulatory i emulatory z Twojej własnej",
-    " ",
-    {
-      "t": "a",
-      "i": 1,
-      "c": "Simlock"
-    },
-    " ",
-    "puli, dodanej w",
-    " ",
-    {
-      "t": "Link",
-      "i": 2,
-      "c": "Urządzenia"
-    },
-    ". Wersja alfa, która może się zmienić lub zepsuć. Cora Codes nigdy nie instaluje Simlock."
   ],
   "3836976622328d61": "Co agenci tutaj mogą robić tam",
   "b20c269e7ad96f42": "Agent nigdy nie uzyska tam więcej dostępu niż wynika z jego trybu tutaj. Poniżej pełnego dostępu może zmieniać tylko wątki rozpoczęte przez to powiązanie, a nie własne wątki, projekty ani ustawienia tamtego komputera.",
@@ -19564,6 +19572,8 @@
   "111a44209dc6e701": "Usuń",
   "daafb41c2b3c066f": "W pliku workspace",
   "2c5c798252f91fdc": "Dodaj",
+  "fa730ced16f2e6b2": "Company skills synced",
+  "38cdaa5eccac3c39": "Could not sync company skills",
   "7e4d1ce9725c2327": "Śledź repozytorium lub folder w dowolnym miejscu na komputerze tego projektu.",
   "477d4252dc7c3df4": "Ścieżka folderu",
   "d00aa47a947923ee": "Wczytywanie folderów…",

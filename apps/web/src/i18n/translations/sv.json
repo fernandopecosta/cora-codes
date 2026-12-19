@@ -11971,13 +11971,40 @@
   "923433741e1c10a2": "Ansluten",
   "55deb73d09aefc3a": "Väntar på godkännande…",
   "54749e4dbf685fcb": "Återansluter…",
+  "3d21e9115ddf0a35": ["Added ", ["name"]],
+  "fbf18f4735f099c5": "Company tool presets",
+  "91aa2d90cea3b724": "Pre-configured MCP servers curated by your team in cora/mcp-presets.json.",
+  "19d4b890532a5103": "Added",
   "26b18aa862eed7a1": "Starter templates",
   "384e61702f5d00db": "Starter template category",
   "b3606372195a4a04": "Marketing & Content",
   "181c701753312502": "Software & Product",
+  "7c017ecb2647a53b": "Company Skills",
+  "bc8a80b073b7c898": "Synced",
+  "9d05421baf6e6d4b": "Local",
+  "bf1eaad21319e24e": "Team",
+  "0a3db182f6066b28": "Company skills",
   "1eb5af3e6f05d3d8": "Start from a recipe",
+  "24ff6e2760fd26d8": "Sync",
   "2dbffd4208d55198": "Marketing & Content",
   "88bf208d67dbcb6e": "Software & Product",
+  "ea3fdd783438e7ec": "Company Skills",
+  "047143d29f3c03d7": [
+    "No company skills found yet. Add skills under ",
+    {
+      "t": "code",
+      "i": 1,
+      "c": "cora/skills/"
+    },
+    " or set",
+    " ",
+    {
+      "t": "code",
+      "i": 2,
+      "c": "CORA_SKILLS_REPO_URL"
+    },
+    " to sync a team repository."
+  ],
   "1fa1acf0d082b069": "Switch to Advanced mode to reveal Git branches, worktrees, diffs, terminal drawers, and developer controls.",
   "8deee6d5754dd0fc": "Switch to Simple mode for a calmer workspace focused on conversations, projects, and the Infinite Canvas.",
   "356d3ab378b9bd2f": "Workspace mode",
@@ -17602,7 +17629,6 @@
   "bfe8496c33b2169d": "Komprimering i bakgrunden",
   "09657fe22adcb665": "Agenter når HTTP MCP-servrar via Cora Codes, som loggar in på dem och håller inloggningen borta från agentens konfiguration. Servrar som är inloggade någon annanstans loggar in här igen. Öppna trådar byter när deras agent startar om.",
   "889c35cc22f62748": "MCP-gateway",
-  "a9a30551ce8c448f": "Simlock-enhetsvärdar",
   "7a5a94d823c894be": "På en Mac klonas nya worktrees från en utcheckning som cachas i Cora Codes-hemmappen i stället för att varje fil skrivs. Använder Gits vanliga utcheckning när det inte går. Om du stänger av det tas cachen bort.",
   "eaa192350a5a77de": "Snabb utcheckning av worktree",
   "c883c4e2a030429c": "De valda datorerna använder olika lägen för återkoppling från agenter.",
@@ -17616,24 +17642,6 @@
       "c": "Delning och åtkomst"
     },
     ". Om du stänger av det stoppas alla gästlänkar."
-  ],
-  "ba3258e05a6b54c8": [
-    "Låt enhetspanelen hyra simulatorer och emulatorer från din egen",
-    " ",
-    {
-      "t": "a",
-      "i": 1,
-      "c": "Simlock"
-    },
-    "-",
-    "pool, tillagd under",
-    " ",
-    {
-      "t": "Link",
-      "i": 2,
-      "c": "Enheter"
-    },
-    ". En alfaversion som kan ändras eller sluta fungera. Cora Codes installerar aldrig Simlock."
   ],
   "3836976622328d61": "Vad agenter här får göra där",
   "b20c269e7ad96f42": "En agent får aldrig mer åtkomst där än sitt eget läge här. Utan full åtkomst kan den bara ändra trådar som den här länken startade, inte den datorns egna trådar, projekt eller inställningar.",
@@ -17998,6 +18006,8 @@
   "111a44209dc6e701": "Ta bort",
   "daafb41c2b3c066f": "I arbetsytefilen",
   "2c5c798252f91fdc": "Lägg till",
+  "fa730ced16f2e6b2": "Company skills synced",
+  "38cdaa5eccac3c39": "Could not sync company skills",
   "7e4d1ce9725c2327": "Spåra ett repo eller en mapp var som helst på projektets dator.",
   "477d4252dc7c3df4": "Mappsökväg",
   "d00aa47a947923ee": "Läser in mappar…",

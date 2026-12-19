@@ -1,4 +1,5 @@
 import type { ServerProviderSkill } from "@t3tools/contracts";
+import { resolveCoraSkillRootsSync } from "@t3tools/shared/coraSkills";
 import { compareEntryNames, resolveEntryType } from "@t3tools/shared/directoryEntries";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -324,6 +325,10 @@ export const discoverAntigravitySkills = Effect.fn("discoverAntigravitySkills")(
     { directory: yield* userSkillRoot(profileCliSkills, cliSkills), scope: "user" },
     { directory: path.resolve(input.cwd, ".agents", "skills"), scope: "project", agentRoot: true },
     { directory: path.resolve(input.cwd, ".agent", "skills"), scope: "project", agentRoot: true },
+    ...resolveCoraSkillRootsSync(undefined, { homeDirectory: input.userHome }).map((root) => ({
+      directory: root.directory,
+      scope: "user",
+    })),
   ];
   const budget: ScanBudget = {
     remainingBytes: MAX_SCAN_BYTES,

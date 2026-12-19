@@ -11343,13 +11343,40 @@
   "923433741e1c10a2": "연결됨",
   "55deb73d09aefc3a": "승인 대기 중…",
   "54749e4dbf685fcb": "다시 연결하는 중…",
+  "3d21e9115ddf0a35": ["Added ", ["name"]],
+  "fbf18f4735f099c5": "Company tool presets",
+  "91aa2d90cea3b724": "Pre-configured MCP servers curated by your team in cora/mcp-presets.json.",
+  "19d4b890532a5103": "Added",
   "26b18aa862eed7a1": "Starter templates",
   "384e61702f5d00db": "Starter template category",
   "b3606372195a4a04": "Marketing & Content",
   "181c701753312502": "Software & Product",
+  "7c017ecb2647a53b": "Company Skills",
+  "bc8a80b073b7c898": "Synced",
+  "9d05421baf6e6d4b": "Local",
+  "bf1eaad21319e24e": "Team",
+  "0a3db182f6066b28": "Company skills",
   "1eb5af3e6f05d3d8": "Start from a recipe",
+  "24ff6e2760fd26d8": "Sync",
   "2dbffd4208d55198": "Marketing & Content",
   "88bf208d67dbcb6e": "Software & Product",
+  "ea3fdd783438e7ec": "Company Skills",
+  "047143d29f3c03d7": [
+    "No company skills found yet. Add skills under ",
+    {
+      "t": "code",
+      "i": 1,
+      "c": "cora/skills/"
+    },
+    " or set",
+    " ",
+    {
+      "t": "code",
+      "i": 2,
+      "c": "CORA_SKILLS_REPO_URL"
+    },
+    " to sync a team repository."
+  ],
   "1fa1acf0d082b069": "Switch to Advanced mode to reveal Git branches, worktrees, diffs, terminal drawers, and developer controls.",
   "8deee6d5754dd0fc": "Switch to Simple mode for a calmer workspace focused on conversations, projects, and the Infinite Canvas.",
   "356d3ab378b9bd2f": "Workspace mode",
@@ -16743,7 +16770,6 @@
   "bfe8496c33b2169d": "백그라운드 압축",
   "09657fe22adcb665": "에이전트가 Cora Codes를 거쳐 HTTP MCP 서버에 연결합니다. Cora Codes가 로그인하고 로그인 정보를 에이전트 설정에 남기지 않습니다. 다른 곳에서 로그인한 서버는 여기서 다시 로그인합니다. 열려 있는 스레드는 에이전트가 다시 시작될 때 전환됩니다.",
   "889c35cc22f62748": "MCP 게이트웨이",
-  "a9a30551ce8c448f": "Simlock 기기 호스트",
   "7a5a94d823c894be": "Mac에서 모든 파일을 쓰는 대신 Cora Codes 홈 폴더에 캐시된 체크아웃에서 새 워크트리를 복제합니다. 불가능하면 Git의 일반 체크아웃을 사용합니다. 끄면 캐시가 삭제됩니다.",
   "eaa192350a5a77de": "빠른 워크트리 체크아웃",
   "c883c4e2a030429c": "선택한 컴퓨터의 에이전트 피드백 모드가 서로 다릅니다.",
@@ -16757,24 +16783,6 @@
       "c": "공유 및 액세스"
     },
     "에서 이 머신을 연결하세요. 끄면 모든 게스트 링크가 중지됩니다."
-  ],
-  "ba3258e05a6b54c8": [
-    "기기 패널이",
-    " ",
-    {
-      "t": "a",
-      "i": 1,
-      "c": "Simlock"
-    },
-    " ",
-    "풀에서 시뮬레이터와 에뮬레이터를 임대하도록 허용합니다. 풀은",
-    " ",
-    {
-      "t": "Link",
-      "i": 2,
-      "c": "기기"
-    },
-    "에서 추가합니다. 알파 기능으로 변경되거나 동작하지 않을 수 있습니다. Cora Codes는 Simlock을 설치하지 않습니다."
   ],
   "3836976622328d61": "이곳의 에이전트가 그곳에서 할 수 있는 작업",
   "b20c269e7ad96f42": "에이전트는 그곳에서 이곳의 자체 모드보다 더 많은 액세스 권한을 얻지 않습니다. 전체 액세스 미만이면 이 링크가 시작한 스레드만 변경할 수 있으며, 해당 머신 자체의 스레드, 프로젝트, 설정은 변경할 수 없습니다.",
@@ -17136,6 +17144,8 @@
   "111a44209dc6e701": "제거",
   "daafb41c2b3c066f": "작업 영역 파일에 있음",
   "2c5c798252f91fdc": "추가",
+  "fa730ced16f2e6b2": "Company skills synced",
+  "38cdaa5eccac3c39": "Could not sync company skills",
   "7e4d1ce9725c2327": "이 프로젝트의 컴퓨터 어디에 있든 저장소나 폴더를 추적합니다.",
   "477d4252dc7c3df4": "폴더 경로",
   "d00aa47a947923ee": "폴더 불러오는 중…",

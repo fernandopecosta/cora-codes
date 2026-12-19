@@ -10,6 +10,13 @@ import {
   type ManagedPolicyDocument,
   type ManagedUpdatesMode,
 } from "@t3tools/contracts";
+import {
+  CORA_UPDATE_FEED_URL_ENV,
+  FORK_UPDATES_DISABLED_MESSAGE,
+  isBlockedUpstreamUpdateTarget,
+  normalizeForkUpdateFeedUrl,
+} from "@t3tools/shared/forkUpdateGuard";
+import * as HostProcess from "@t3tools/shared/HostProcess";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -36,24 +43,50 @@ export const unmanagedUpdatePolicy: UpdatePolicy = {
   message: null,
 };
 
-function resolveUpdatePolicy(document: ManagedPolicyDocument | undefined): UpdatePolicy {
+export const defaultForkUpdatePolicy: UpdatePolicy = {
+  mode: "off",
+  feedUrl: undefined,
+  allowNightly: false,
+  message: FORK_UPDATES_DISABLED_MESSAGE,
+};
+
+function resolveUpdatePolicy(
+  document: ManagedPolicyDocument | undefined,
+  coraFeedUrl: string | undefined,
+): UpdatePolicy {
   const updates = document?.limits?.updates;
-  if (document === undefined || updates === undefined) return unmanagedUpdatePolicy;
-  return {
-    mode: updates.mode,
-    feedUrl: updates.feedUrl,
-    allowNightly: updates.allowNightly ?? true,
-    message: managedUpdatesMessage(document.organization),
-  };
+  if (document !== undefined && updates !== undefined) {
+    if (isBlockedUpstreamUpdateTarget(updates.feedUrl)) {
+      return defaultForkUpdatePolicy;
+    }
+    return {
+      mode: updates.mode,
+      feedUrl: updates.feedUrl,
+      allowNightly: updates.allowNightly ?? false,
+      message: managedUpdatesMessage(document.organization),
+    };
+  }
+  const normalizedFeedUrl = normalizeForkUpdateFeedUrl(coraFeedUrl);
+  if (normalizedFeedUrl !== undefined) {
+    return {
+      mode: "auto",
+      feedUrl: normalizedFeedUrl,
+      allowNightly: false,
+      message: null,
+    };
+  }
+  return defaultForkUpdatePolicy;
 }
 
 const { logInfo, logError } = DesktopObservability.makeComponentLogger("desktop-update-policy");
 
 const make = Effect.gen(function* () {
+  const environment = yield* HostProcess.Environment;
+  const coraFeedUrl = environment[CORA_UPDATE_FEED_URL_ENV];
   return yield* (yield* DesktopManagedPolicy.DesktopManagedPolicy).read.pipe(
     Effect.map((found) => ({
       source: found?.source,
-      policy: resolveUpdatePolicy(found?.document),
+      policy: resolveUpdatePolicy(found?.document, coraFeedUrl),
     })),
     Effect.tap(({ source, policy }) =>
       policy.message === null

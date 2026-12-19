@@ -11101,13 +11101,40 @@
   "923433741e1c10a2": "已连接",
   "55deb73d09aefc3a": "等待批准…",
   "54749e4dbf685fcb": "正在重新连接…",
+  "3d21e9115ddf0a35": ["Added ", ["name"]],
+  "fbf18f4735f099c5": "Company tool presets",
+  "91aa2d90cea3b724": "Pre-configured MCP servers curated by your team in cora/mcp-presets.json.",
+  "19d4b890532a5103": "Added",
   "26b18aa862eed7a1": "Starter templates",
   "384e61702f5d00db": "Starter template category",
   "b3606372195a4a04": "Marketing & Content",
   "181c701753312502": "Software & Product",
+  "7c017ecb2647a53b": "Company Skills",
+  "bc8a80b073b7c898": "Synced",
+  "9d05421baf6e6d4b": "Local",
+  "bf1eaad21319e24e": "Team",
+  "0a3db182f6066b28": "Company skills",
   "1eb5af3e6f05d3d8": "Start from a recipe",
+  "24ff6e2760fd26d8": "Sync",
   "2dbffd4208d55198": "Marketing & Content",
   "88bf208d67dbcb6e": "Software & Product",
+  "ea3fdd783438e7ec": "Company Skills",
+  "047143d29f3c03d7": [
+    "No company skills found yet. Add skills under ",
+    {
+      "t": "code",
+      "i": 1,
+      "c": "cora/skills/"
+    },
+    " or set",
+    " ",
+    {
+      "t": "code",
+      "i": 2,
+      "c": "CORA_SKILLS_REPO_URL"
+    },
+    " to sync a team repository."
+  ],
   "1fa1acf0d082b069": "Switch to Advanced mode to reveal Git branches, worktrees, diffs, terminal drawers, and developer controls.",
   "8deee6d5754dd0fc": "Switch to Simple mode for a calmer workspace focused on conversations, projects, and the Infinite Canvas.",
   "356d3ab378b9bd2f": "Workspace mode",
@@ -16455,7 +16482,6 @@
   "bfe8496c33b2169d": "后台压缩",
   "09657fe22adcb665": "智能体通过 Cora Codes 访问 HTTP MCP 服务器，由 Cora Codes 登录，并且不把登录信息放进智能体的配置。在别处登录过的服务器需要在这里重新登录。已打开的会话会在其智能体重启后切换。",
   "889c35cc22f62748": "MCP 网关",
-  "a9a30551ce8c448f": "Simlock 设备主机",
   "7a5a94d823c894be": "在 Mac 上，从缓存在 Cora Codes 主目录中的工作副本克隆新的工作树，无需逐个写入每个文件。无法使用时改为 Git 的常规检出。关闭后会删除缓存。",
   "eaa192350a5a77de": "快速创建工作树",
   "c883c4e2a030429c": "所选机器使用的智能体反馈模式不同。",
@@ -16469,24 +16495,6 @@
       "c": "共享与访问"
     },
     "中关联此机器。关闭后会停止所有访客链接。"
-  ],
-  "ba3258e05a6b54c8": [
-    "让设备面板从你自己的",
-    " ",
-    {
-      "t": "a",
-      "i": 1,
-      "c": "Simlock"
-    },
-    " ",
-    "池租用模拟器，该池在",
-    " ",
-    {
-      "t": "Link",
-      "i": 2,
-      "c": "设备"
-    },
-    "中添加。此为 alpha 功能，可能会变更或失效。Cora Codes 从不安装 Simlock。"
   ],
   "3836976622328d61": "这里的智能体在另一环境中的权限",
   "b20c269e7ad96f42": "智能体在另一环境中的权限不会高于它在这里的运行模式。未授予完全访问权限时，它只能更改通过此连接启动的会话，不能更改该机器自身的会话、项目或设置。",
@@ -16842,6 +16850,8 @@
   "111a44209dc6e701": "移除",
   "daafb41c2b3c066f": "在工作区文件中",
   "2c5c798252f91fdc": "添加",
+  "fa730ced16f2e6b2": "Company skills synced",
+  "38cdaa5eccac3c39": "Could not sync company skills",
   "7e4d1ce9725c2327": "跟踪此项目所在机器上任意位置的仓库或文件夹。",
   "477d4252dc7c3df4": "文件夹路径",
   "d00aa47a947923ee": "正在加载文件夹…",

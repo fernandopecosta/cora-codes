@@ -26,6 +26,12 @@ import {
   cliReleaseChannelOf,
   crossesReleaseTrack,
 } from "@t3tools/shared/cliRelease";
+import {
+  CORA_UPDATE_FEED_URL_ENV,
+  FORK_UPDATES_DISABLED_MESSAGE,
+  isBlockedUpstreamUpdateTarget,
+  normalizeForkUpdateFeedUrl,
+} from "@t3tools/shared/forkUpdateGuard";
 
 import packageJson from "../../package.json" with { type: "json" };
 import { resolveMirrorVersion, resolveNewestVersion } from "../cli/update.ts";
@@ -157,9 +163,15 @@ export const make = Effect.fn("cloud.server_self_update.make")(function* () {
   const arch = yield* HostProcess.Architecture;
   const httpClient = yield* HttpClient.HttpClient;
   const mirror = managedUpdateMirror(policy.document);
-  const releaseBaseUrl =
+  const configuredReleaseBaseUrl =
     mirror?.feedUrl ??
+    normalizeForkUpdateFeedUrl(
+      Option.getOrUndefined(yield* Config.String(CORA_UPDATE_FEED_URL_ENV).pipe(Config.option)),
+    ) ??
     Option.getOrUndefined(yield* Config.String(CLI_RELEASE_BASE_URL_ENV).pipe(Config.option));
+  const releaseBaseUrl = isBlockedUpstreamUpdateTarget(configuredReleaseBaseUrl)
+    ? undefined
+    : configuredReleaseBaseUrl;
   const installing = yield* Ref.make(false);
 
   yield* pruneRuntimes({ baseDir: serverConfig.baseDir, managed: launcher.managed }).pipe(
@@ -210,6 +222,9 @@ export const make = Effect.fn("cloud.server_self_update.make")(function* () {
       return yield* failWith(
         "Remote updates require the Cora Codes background service. Run `t3 service install` on the server machine.",
       );
+    }
+    if (releaseBaseUrl === undefined) {
+      return yield* failWith(FORK_UPDATES_DISABLED_MESSAGE);
     }
 
     const unsafeCrossing = crossesTrackUnsafely(input);
@@ -307,6 +322,7 @@ export const make = Effect.fn("cloud.server_self_update.make")(function* () {
   const channel = cliReleaseChannelOf(packageJson.version);
   if (
     capability === "boot-service" &&
+    releaseBaseUrl !== undefined &&
     launcher.protocol !== undefined &&
     serverConfig.devUrl === undefined &&
     channel !== "preview" &&
