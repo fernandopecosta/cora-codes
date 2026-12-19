@@ -1,4 +1,10 @@
-import { ArrowLeftIcon, ArrowRightIcon, ChartNoAxesColumnIcon, SettingsIcon } from "lucide-react";
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  ChartNoAxesColumnIcon,
+  PenToolIcon,
+  SettingsIcon,
+} from "lucide-react";
 import type { ReactNode } from "react";
 import { T, useGT } from "gt-react";
 import { memo } from "react";
@@ -44,6 +50,8 @@ import { SidebarProviderUpdatePill } from "./SidebarProviderUpdatePill";
 import { SidebarUpdateArchitectureWarning, SidebarUpdatePill } from "./SidebarUpdatePill";
 import { PullRequestGlyph } from "~/components/pullRequest/pullRequestIcons";
 import { observeResize } from "~/lib/observeResize";
+import { useIsSimpleMode } from "../../uxModeStore";
+import { UxModeToggle } from "../cora/UxModeToggle";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 
 export const SidebarChromeHeader = memo(function SidebarChromeHeader({
@@ -175,7 +183,7 @@ function SidebarBrand({ onBackdrop }: { onBackdrop: boolean }) {
   const gt = useGT();
   return (
     <Link
-      aria-label={gt`T3 Code home`}
+      aria-label={gt`Cora Codes home`}
       className={cn(
         "relative z-10 ml-[var(--workspace-titlebar-content-left)] hidden h-7 w-fit min-w-0 shrink-0 items-center overflow-hidden rounded-md outline-hidden ring-ring focus-visible:ring-2 focus-visible:ring-inset md:flex",
         onBackdrop ? "text-white" : "text-foreground",
@@ -189,20 +197,61 @@ function SidebarBrand({ onBackdrop }: { onBackdrop: boolean }) {
 
 function SidebarBrandMark({ onBackdrop }: { onBackdrop: boolean }) {
   return (
-    <span className="inline-flex min-w-0 items-baseline gap-1 text-sm font-medium tracking-tight">
-      <T3Wordmark aria-label="T3" className="h-[1cap] w-auto shrink-0" />
+    <span className="inline-flex min-w-0 items-center gap-1.5 text-sm font-medium tracking-tight">
+      {/* oxlint-disable-next-line t3code/no-untranslated-copy -- product wordmark */}
+      <T3Wordmark aria-label="Cora" className="h-4 w-auto shrink-0" />
       <span
         className={cn(
-          "truncate [text-box:trim-both_cap_alphabetic] supports-[text-box:trim-both_cap_alphabetic]:py-1",
+          "truncate leading-none",
           onBackdrop ? "text-white/70" : "text-muted-foreground",
         )}
       >
         {/* oxlint-disable-next-line t3code/no-untranslated-copy -- product wordmark */}
-        {"Code"}
+        {"Codes"}
       </span>
     </span>
   );
 }
+
+const SidebarCanvasNav = memo(function SidebarCanvasNav() {
+  const navigate = useNavigate();
+  const gt = useGT();
+  const { isMobile, setOpenMobile } = useSidebarMobile();
+  const isOnCanvas = useLocation({
+    select: (location) => location.pathname === "/canvas" || location.pathname === "/canvas/",
+  });
+
+  const handleOpenCanvas = () => {
+    if (isMobile) {
+      setOpenMobile(false);
+    }
+    void navigate({ href: "/canvas" });
+  };
+
+  return (
+    <SidebarMenu>
+      <SidebarMenuItem>
+        <SharedTooltipTrigger
+          render={
+            <SidebarMenuButton
+              isActive={isOnCanvas}
+              variant="outline"
+              onClick={handleOpenCanvas}
+              aria-label={gt`Open Infinite Canvas`}
+            >
+              <PenToolIcon />
+              <span>
+                <T>Infinite Canvas</T>
+              </span>
+            </SidebarMenuButton>
+          }
+          label={gt`Sketch campaigns, wireframes, or architecture and send them to chat`}
+          side="right"
+        />
+      </SidebarMenuItem>
+    </SidebarMenu>
+  );
+});
 
 function SidebarUtilityItem({
   icon,
@@ -239,6 +288,7 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
   const pullRequestsSupported = usePullRequestsSupported();
   const issuesSupported = useIssuesSupported();
   const [hiddenEntries] = useHiddenNavigationEntries();
+  const isSimpleMode = useIsSimpleMode();
   const closeMobileSidebar = () => {
     if (isMobile) {
       setOpenMobile(false);
@@ -301,21 +351,21 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
             label={gt`Settings`}
             onClick={handleSettingsClick}
           />
-          {pullRequestsSupported && !hiddenEntries.includes("pullRequests") ? (
+          {!isSimpleMode && pullRequestsSupported && !hiddenEntries.includes("pullRequests") ? (
             <SidebarUtilityItem
               icon={<PullRequestGlyph.pullRequest />}
               label={gt`Pull requests`}
               onClick={handlePullRequestsClick}
             />
           ) : null}
-          {issuesSupported && !hiddenEntries.includes("issues") ? (
+          {!isSimpleMode && issuesSupported && !hiddenEntries.includes("issues") ? (
             <SidebarUtilityItem
               icon={<IssueGlyph.issue />}
               label={gt({ context: "sidebar link to the list of issues" })`Issues`}
               onClick={handleIssuesClick}
             />
           ) : null}
-          {!hiddenEntries.includes("usage") ? (
+          {!isSimpleMode && !hiddenEntries.includes("usage") ? (
             <SidebarUtilityItem
               icon={<ChartNoAxesColumnIcon />}
               label={gt`Usage`}
@@ -342,6 +392,10 @@ export const SidebarChromeFooter = memo(function SidebarChromeFooter({
       <div className="-mb-1 flex flex-col gap-2 empty:hidden">
         <SidebarProviderUpdatePill />
         <SidebarUpdateArchitectureWarning />
+      </div>
+      <SidebarCanvasNav />
+      <div className={cn(isElectron && "drag-region")}>
+        <UxModeToggle />
       </div>
       <div className={cn(isElectron && "drag-region")}>
         <SidebarUtilityMenu />

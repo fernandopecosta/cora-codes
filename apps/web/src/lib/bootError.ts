@@ -7,9 +7,11 @@ const LAST_FAILURE_KEY = "t3code:boot-failed-at";
 const REPEAT_FAILURE_MS = 5 * 60_000;
 const MAX_CAUSES = 3;
 const MAX_ERROR_CHARS = 6_000;
-const COPY_BLOCKED = "Copy was blocked. The text is selected so you can copy it manually.";
-const UPDATE_DOWNLOAD_FAILED = "The update download failed. Try Download update again.";
-const UPDATE_INSTALL_FAILED = "The update install failed. Try Restart to update again.";
+const COPY_BLOCKED = "A cópia foi bloqueada. O texto foi selecionado para você copiar manualmente.";
+const UPDATE_DOWNLOAD_FAILED =
+  "Falha ao baixar a atualização. Tente clicar em Baixar atualização novamente.";
+const UPDATE_INSTALL_FAILED =
+  "Falha ao instalar a atualização. Tente clicar em Reiniciar para atualizar novamente.";
 
 /** The Windows launcher is a `.cmd` run from PowerShell, which needs `&` to run a quoted path. */
 function launcherCommand(launcherPath: string) {
@@ -193,7 +195,9 @@ function copyText(target: HTMLElement, onCopied: () => void, onBlocked: (hint: s
     selectContents(target);
     if (copySelection()) return onCopied();
     onBlocked(
-      /Mac|iPhone|iPad/.test(navigator.platform) ? "Press ⌘C to copy" : "Press Ctrl+C to copy",
+      /Mac|iPhone|iPad/.test(navigator.platform)
+        ? "Pressione ⌘C para copiar"
+        : "Pressione Ctrl+C para copiar",
     );
   };
   const clipboard = window.isSecureContext ? navigator.clipboard : undefined;
@@ -213,10 +217,10 @@ function mountUpdateButton(
     button.hidden = action === null;
     // aria-disabled keeps keyboard focus on the button while the download runs.
     button.setAttribute("aria-disabled", String(action?.kind === "downloading"));
-    if (action?.kind === "download") button.textContent = "Download update";
+    if (action?.kind === "download") button.textContent = "Baixar atualização";
     if (action?.kind === "downloading")
-      button.textContent = `Downloading update (${action.percent}%)`;
-    if (action?.kind === "install") button.textContent = "Restart to update";
+      button.textContent = `Baixando atualização (${action.percent}%)`;
+    if (action?.kind === "install") button.textContent = "Reiniciar para atualizar";
     const failure = !action
       ? ""
       : state.errorContext === "download"
@@ -277,11 +281,11 @@ export function showBootError(error: unknown) {
   };
 
   const message = element("div", {}, [
-    element("h1", { textContent: "T3 Code failed to start" }),
+    element("h1", { textContent: "Não foi possível iniciar o Cora Codes" }),
     element("p", {
       textContent: offline
-        ? "This browser appears to be offline. Check the connection, then reload."
-        : "We are not sure why. Try a reload first.",
+        ? "Este navegador parece estar sem conexão. Verifique a internet e recarregue a página."
+        : "Não conseguimos identificar o motivo. Tente recarregar a página primeiro.",
     }),
   ]);
   message.setAttribute("role", "alert");
@@ -289,7 +293,7 @@ export function showBootError(error: unknown) {
   const reload = element("button", {
     id: "boot-error-reload",
     type: "button",
-    textContent: "Reload",
+    textContent: "Recarregar",
   });
   reload.addEventListener("click", () => window.location.reload());
   const update = element("button", { id: "boot-error-update", type: "button", hidden: true });
@@ -301,21 +305,21 @@ export function showBootError(error: unknown) {
     className: "boot-error-icon",
     type: "button",
     // oxlint-disable-next-line t3code/no-untranslated-copy -- boot failure page renders before the i18n runtime loads
-    title: "Copy command",
+    title: "Copiar comando",
     innerHTML: COPY_ICON,
   });
   // oxlint-disable-next-line t3code/no-untranslated-copy -- boot failure page renders before the i18n runtime loads
-  copyCommand.setAttribute("aria-label", "Copy command");
+  copyCommand.setAttribute("aria-label", "Copiar comando");
   copyCommand.addEventListener("click", () =>
     copyText(
       command,
       () => {
         copyCommand.innerHTML = CHECK_ICON;
-        copyCommand.title = "Copied";
+        copyCommand.title = "Copiado";
         // oxlint-disable-next-line t3code/no-untranslated-copy -- boot failure page renders before the i18n runtime loads
-        copyCommand.setAttribute("aria-label", "Copied");
+        copyCommand.setAttribute("aria-label", "Copiado");
         // oxlint-disable-next-line t3code/no-untranslated-copy -- boot failure page renders before the i18n runtime loads
-        announce("Copied to clipboard.");
+        announce("Copiado para a área de transferência.");
       },
       (hint) => {
         copyCommand.textContent = hint;
@@ -334,14 +338,14 @@ export function showBootError(error: unknown) {
     console.warn("Could not describe the startup error.", reportError);
   }
   const details = element("pre", { id: "boot-error-details", tabIndex: 0, textContent: report });
-  const copyDetails = element("button", { type: "button", textContent: "Copy error details" });
+  const copyDetails = element("button", { type: "button", textContent: "Copiar detalhes do erro" });
   copyDetails.addEventListener("click", () =>
     copyText(
       details,
       () => {
-        copyDetails.textContent = "Copied";
+        copyDetails.textContent = "Copiado";
         // oxlint-disable-next-line t3code/no-untranslated-copy -- boot failure page renders before the i18n runtime loads
-        announce("Copied to clipboard.");
+        announce("Copiado para a área de transferência.");
       },
       (hint) => {
         copyDetails.textContent = hint;
@@ -352,7 +356,7 @@ export function showBootError(error: unknown) {
 
   const issue = new URL(ISSUE_URL);
   issue.searchParams.set("template", "bug_report.yml");
-  issue.searchParams.set("title", "T3 Code failed to start");
+  issue.searchParams.set("title", "Cora Codes failed to start");
   issue.searchParams.set("area", "apps/web");
   issue.searchParams.set("version", `${environment.version} (${environment.channel})`);
   issue.searchParams.set("environment", `${environment.surface}, ${environment.platform}`);
@@ -361,32 +365,33 @@ export function showBootError(error: unknown) {
   const nightly = environment.channel === "nightly";
 
   const more = element("details", { open: isRepeatFailure(Date.now()) }, [
-    element("summary", { textContent: "More options if it keeps failing" }),
+    element("summary", { textContent: "Mais opções se o erro continuar" }),
     ...(bridge
       ? [
           link(
             nightly ? `${DOWNLOAD_URL}?channel=nightly` : DOWNLOAD_URL,
             nightly
-              ? "Download and reinstall the latest nightly build"
-              : "Download and reinstall T3 Code",
+              ? "Baixar e reinstalar a versão nightly mais recente"
+              : "Baixar e reinstalar o Cora Codes",
           ),
         ]
       : []),
     element("div", {}, [
       element("p", {
         textContent:
-          "Run this on the computer that runs T3 Code. Your agent can check the local logs and help you file a bug report.",
+          "Execute isto no computador onde o Cora Codes está rodando. Seu agente pode analisar os logs locais e ajudar a abrir um relato de erro.",
       }),
       element("div", { id: "boot-error-command" }, [command, copyCommand]),
     ]),
     element("div", {}, [
       details,
       element("p", {
-        textContent: "Details may include local file paths and names. Check before sharing.",
+        textContent:
+          "Os detalhes podem incluir caminhos e nomes de arquivos locais. Revise antes de compartilhar.",
       }),
       element("div", { id: "boot-error-report" }, [
         copyDetails,
-        link(issue.href, "File a bug report on GitHub"),
+        link(issue.href, "Relatar um erro no GitHub"),
       ]),
     ]),
   ]);

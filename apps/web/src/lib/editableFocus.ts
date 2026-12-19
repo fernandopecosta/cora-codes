@@ -8,6 +8,7 @@ const EDITABLE_SELECTOR = [
   '[contenteditable="true"]',
   '[contenteditable="plaintext-only"]',
   '[role="textbox"]',
+  ".excalidraw",
 ].join(",");
 
 /** Includes focused descendants of open shadow roots, whose key events target the host. */

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <defs>
+    <linearGradient id="c3c-bg" x1="3" y1="2" x2="29" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3C5B6A" />
+      <stop offset="50%" stop-color="#2C4652" />
+      <stop offset="100%" stop-color="#1A2C35" />
+    </linearGradient>
+    <linearGradient id="c3c-rim" x1="3" y1="2" x2="28" y2="29" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#88AABB" stop-opacity="0.6" />
+      <stop offset="45%" stop-color="#486877" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#0E1A20" stop-opacity="0.55" />
+    </linearGradient>
+    <linearGradient id="c3c-oak-top" x1="11.5" y1="9.5" x2="24.2" y2="13.2" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#764B2B" />
+      <stop offset="42%" stop-color="#B98A5E" />
+      <stop offset="78%" stop-color="#D9AC7E" />
+      <stop offset="100%" stop-color="#9A6B43" />
+    </linearGradient>
+    <linearGradient id="c3c-oak-bot" x1="11.5" y1="22.5" x2="24.2" y2="18.8" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#754A2A" />
+      <stop offset="42%" stop-color="#B98A5E" />
+      <stop offset="78%" stop-color="#DDAF82" />
+      <stop offset="100%" stop-color="#9A6B43" />
+    </linearGradient>
+    <linearGradient id="c3c-ceramic-back" x1="7" y1="6.5" x2="22" y2="16" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDF9" />
+      <stop offset="55%" stop-color="#F7F2EA" />
+      <stop offset="100%" stop-color="#DBD1C2" />
+    </linearGradient>
+    <linearGradient id="c3c-ceramic-front" x1="8.5" y1="10.5" x2="22" y2="25.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBF7F0" />
+      <stop offset="58%" stop-color="#EFE8DD" />
+      <stop offset="100%" stop-color="#D5CAB9" />
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="7.6" fill="url(#c3c-bg)" />
+  <rect x="0.6" y="0.6" width="30.8" height="30.8" rx="7" stroke="url(#c3c-rim)" stroke-width="0.9" />
+  <path
+    d="M11.2 15.2C12.3 9.7 17.4 7.6 22.0 9.0C24.2 9.7 25.1 11.4 24.4 13.0C23.8 14.2 21.8 14.3 20.1 13.2C17.8 11.7 14.4 11.7 12.2 14.8Z"
+    fill="url(#c3c-oak-top)"
+  />
+  <path
+    d="M11.2 16.8C12.3 22.3 17.4 24.4 22.0 23.0C24.2 22.3 25.1 20.6 24.4 19.0C23.8 17.8 21.8 17.7 20.1 18.8C17.8 20.3 14.4 20.3 12.2 17.2Z"
+    fill="url(#c3c-oak-bot)"
+  />
+  <path
+    d="M14.8 10.3C17.0 9.8 19.4 10.8 21.0 12.6C19.1 12.0 16.8 11.5 14.8 10.3Z"
+    fill="#1E333D"
+  />
+  <path
+    d="M14.8 21.7C17.0 22.2 19.4 21.2 21.0 19.4C19.1 20.0 16.8 20.5 14.8 21.7Z"
+    fill="#1E333D"
+  />
+  <path
+    d="M8.6 20.4C5.7 15.5 7.4 8.3 13.7 6.3C17.8 5.0 22.7 6.4 24.8 9.6C25.6 10.9 25.4 12.8 24.1 13.8C22.8 14.8 21.3 14.4 20.1 13.5C18.3 12.2 15.3 11.7 13.1 13.6C14.5 11.4 17.7 11.0 20.4 12.7C21.8 13.5 23.4 13.6 24.0 12.5C24.6 11.3 23.8 9.6 21.7 8.9C17.7 7.6 13.7 9.4 11.7 13.5C10.0 15.8 9.1 18.2 8.6 20.4Z"
+    fill="url(#c3c-ceramic-back)"
+  />
+  <path
+    d="M8.6 20.3C8.2 15.6 10.7 11.4 15.6 9.1C12.3 11.9 10.6 15.6 11.1 19.8Z"
+    fill="#B8AA96"
+    fill-opacity="0.62"
+  />
+  <path
+    d="M15.4 9.2C11.0 12.2 10.6 18.8 14.3 21.8C16.8 23.8 20.7 24.1 23.2 22.4C24.4 21.6 24.7 20.0 23.8 19.2C23.0 18.4 21.5 18.8 20.2 19.8C18.5 21.1 15.7 21.3 13.6 19.6C15.5 20.4 17.9 20.2 19.7 18.9C21.1 17.8 23.1 17.4 24.4 18.5C25.6 19.5 25.6 21.8 24.1 23.4C21.3 26.2 15.8 26.8 11.7 24.5C7.9 22.3 6.8 17.3 8.8 13.4C10.3 10.6 12.9 9.7 15.4 9.2Z"
+    fill="url(#c3c-ceramic-front)"
+  />
+</svg>

@@ -1,6 +1,7 @@
+import { useNavigate } from "@tanstack/react-router";
 import { workspaceAreaProps } from "../lib/workspaceFocus";
 import { T, useGT } from "gt-react";
-import { MessageSquareDashedIcon, PlusIcon } from "lucide-react";
+import { MessageSquareDashedIcon, PenToolIcon, PlusIcon } from "lucide-react";
 
 import { openCommandPalette } from "../commandPaletteBus";
 import { isElectron } from "../env";
@@ -13,6 +14,7 @@ import { WorkspacePageHeader } from "./WorkspacePageHeader";
 
 export function NoProjectsHero() {
   const gt = useGT();
+  const navigate = useNavigate();
   const contentArea = workspaceAreaProps("home", 1, gt`Home`);
   const primaryEnvironmentId = usePrimaryEnvironmentId();
   const { scratchEnvironmentId, startScratchThread } = useScratchProject();
@@ -31,14 +33,14 @@ export function NoProjectsHero() {
           <div className="w-full max-w-lg px-8 py-12">
             <EmptyHeader className="max-w-none">
               <EmptyTitle>
-                <T>What should we work on?</T>
+                <T>Build software and marketing apps with Cora Codes</T>
               </EmptyTitle>
               <EmptyDescription>
                 {scratchTargetEnvironmentId === null
-                  ? gt`Add a project to start your first thread.`
-                  : gt`Add a project, or start without one.`}
+                  ? gt`Add a project to start your first conversation, or sketch ideas on the Infinite Canvas.`
+                  : gt`Add a project, start a quick conversation, or sketch ideas on the Infinite Canvas.`}
               </EmptyDescription>
-              <div className="mt-6 flex justify-center gap-2">
+              <div className="mt-6 flex flex-wrap justify-center gap-2">
                 <Button size="sm" onClick={() => openCommandPalette({ open: "add-project" })}>
                   <PlusIcon className="size-4" />
                   <T>Add project</T>
@@ -53,6 +55,14 @@ export function NoProjectsHero() {
                     <T>Start without a project</T>
                   </Button>
                 )}
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={() => void navigate({ href: "/canvas" })}
+                >
+                  <PenToolIcon className="size-4" />
+                  <T>Open Infinite Canvas</T>
+                </Button>
               </div>
             </EmptyHeader>
           </div>

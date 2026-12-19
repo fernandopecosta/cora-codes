@@ -78,8 +78,10 @@ import {
   LinkIcon,
   MessageSquareIcon,
   PaletteIcon,
+  PenToolIcon,
   RotateCcwIcon,
   SettingsIcon,
+  SlidersHorizontalIcon,
   MonitorIcon,
   PinIcon,
   PinOffIcon,
@@ -307,6 +309,7 @@ import { readPullRequestListPreferences } from "~/components/pullRequest/pullReq
 import { readIssueListPreferences } from "~/components/issue/issueListPreferences";
 import { IssueGlyph } from "~/components/issue/issuePresentation";
 import { useThreadRouteTarget } from "../hooks/useThreadRouteTarget";
+import { toggleUxMode, useUxMode } from "../uxModeStore";
 import { threadRecentUse } from "@t3tools/shared/paletteSearch";
 import { SharedTooltipTrigger } from "./ui/shared-tooltip";
 
@@ -472,6 +475,7 @@ function OpenCommandPaletteDialog(props: {
   const messages = useMessages();
   const router = useRouter();
   const navigate = useNavigate();
+  const uxMode = useUxMode();
   const pathname = useLocation({ select: (location) => location.pathname });
   const { openChildSearch, setOpen } = props;
   const { environments } = useEnvironments();
@@ -2104,6 +2108,59 @@ function OpenCommandPaletteDialog(props: {
       },
     });
   }
+
+  actionItems.push({
+    kind: "action",
+    value: "action:infinite-canvas",
+    searchTerms: [
+      "canvas",
+      "infinite canvas",
+      "whiteboard",
+      "board",
+      "sketch",
+      "wireframe",
+      "diagram",
+      "excalidraw",
+      "quadro",
+      "quadro infinito",
+      "desenhar",
+    ],
+    title: gt`Open Infinite Canvas`,
+    description: gt`Sketch campaigns, wireframes, or architecture and send to chat`,
+    icon: <PenToolIcon className={ITEM_ICON_CLASS} />,
+    run: async () => {
+      await navigate({ href: "/canvas" });
+    },
+  });
+
+  actionItems.push({
+    kind: "action",
+    value: "action:toggle-ux-mode",
+    searchTerms: [
+      "simple",
+      "advanced",
+      "mode",
+      "workspace",
+      "git",
+      "terminal",
+      "diffs",
+      "developer",
+      "simples",
+      "avancado",
+      "avançado",
+      "modo",
+      "alternar",
+    ],
+    title: uxMode === "simple" ? gt`Switch to Advanced Mode` : gt`Switch to Simple Mode`,
+    description:
+      uxMode === "simple"
+        ? gt`Reveal Git branches, worktrees, diffs, terminal, and developer controls`
+        : gt`Return to a calm workspace focused on conversations, projects, and canvas`,
+    icon: <SlidersHorizontalIcon className={ITEM_ICON_CLASS} />,
+    run: async () => {
+      toggleUxMode();
+    },
+  });
 
   actionItems.push({
     kind: "action",

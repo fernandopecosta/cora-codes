@@ -15,6 +15,7 @@ import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 import { Menu, MenuTrigger, MenuPopup, MenuItem, MenuItemLabel, MenuSeparator } from "../ui/menu";
 import { textDirection } from "~/textDirection";
 import { useSearchQueryHistoryStore } from "../../searchQueryHistoryStore";
+import { useIsSimpleMode } from "../../uxModeStore";
 
 export interface SidebarThreadHeaderProps {
   hasProjects: boolean;
@@ -52,13 +53,24 @@ export function SidebarThreadHeader({
   onClearSearch,
 }: SidebarThreadHeaderProps) {
   const gt = useGT();
+  const isSimpleMode = useIsSimpleMode();
   const history = useSearchQueryHistoryStore();
   const resultsVisible = isSearching && searchResultCount > 0;
   // Shrinking results can remove the active option; never leave aria-activedescendant pointing at it.
   const activeResultExists = resultsVisible && activeSearchResultIndex < searchResultCount;
+  const newThreadBaseLabel = isSimpleMode ? gt`New conversation` : gt`New thread`;
   const newThreadLabel = newThreadShortcutLabel
-    ? gt`New thread (${{ shortcut: newThreadShortcutLabel }})`
-    : gt`New thread`;
+    ? isSimpleMode
+      ? gt`New conversation (${{ shortcut: newThreadShortcutLabel }})`
+      : gt`New thread (${{ shortcut: newThreadShortcutLabel }})`
+    : newThreadBaseLabel;
+  const newThreadInProjectHintLabel = isSimpleMode
+    ? newThreadInProjectShortcutLabel
+      ? gt`New conversation in current project: Shift+click (${{ shortcut: newThreadInProjectShortcutLabel }})`
+      : gt`New conversation in current project: Shift+click`
+    : newThreadInProjectShortcutLabel
+      ? gt`New thread in current project: Shift+click (${{ shortcut: newThreadInProjectShortcutLabel }})`
+      : gt`New thread in current project: Shift+click`;
 
   return (
     <div className="isolate flex items-center gap-1">
@@ -72,8 +84,12 @@ export function SidebarThreadHeader({
           value={searchQuery}
           onChange={(event) => onSearchQueryChange(event.currentTarget.value)}
           onKeyDown={onSearchKeyDown}
-          placeholder={gt({ context: "search field placeholder" })`Search`}
-          aria-label={gt`Search threads`}
+          placeholder={
+            isSimpleMode
+              ? gt({ context: "search field placeholder" })`Search chats`
+              : gt({ context: "search field placeholder" })`Search`
+          }
+          aria-label={isSimpleMode ? gt`Search conversations` : gt`Search threads`}
           role="combobox"
           aria-autocomplete="list"
           aria-expanded={resultsVisible}
@@ -118,7 +134,7 @@ export function SidebarThreadHeader({
             size="icon-micro"
             variant="ghost-muted"
             className="shrink-0"
-            aria-label={gt`Clear thread search`}
+            aria-label={isSimpleMode ? gt`Clear conversation search` : gt`Clear thread search`}
             onClick={() => {
               onClearSearch();
               searchInputRef.current?.focus();
@@ -131,16 +147,12 @@ export function SidebarThreadHeader({
       <div className="flex shrink-0 items-center">
         {hasProjects ? projectScope : null}
         <SidebarHeaderIconButton
-          label={gt`New thread`}
+          label={newThreadBaseLabel}
           tooltip={
             showNewThreadInProjectHint ? (
               <span className="flex flex-col gap-0.5">
                 <span>{newThreadLabel}</span>
-                <span className="text-muted-foreground">
-                  {newThreadInProjectShortcutLabel
-                    ? gt`New thread in current project: Shift+click (${{ shortcut: newThreadInProjectShortcutLabel }})`
-                    : gt`New thread in current project: Shift+click`}
-                </span>
+                <span className="text-muted-foreground">{newThreadInProjectHintLabel}</span>
               </span>
             ) : (
               newThreadLabel

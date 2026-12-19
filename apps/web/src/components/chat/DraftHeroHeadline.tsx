@@ -1,4 +1,5 @@
 import { Combobox as ComboboxPrimitive } from "@base-ui/react/combobox";
+import { useNavigate } from "@tanstack/react-router";
 import type { DraftId } from "~/composerDraftStore";
 import { useComposerDraftStore } from "~/composerDraftStore";
 import {
@@ -11,7 +12,7 @@ import {
 import { scopedProjectKey, scopeProjectRef } from "@t3tools/client-runtime/environment";
 import { isScratchProject } from "@t3tools/client-runtime/state/projects";
 import { T, useGT, Var } from "gt-react";
-import { FolderPlusIcon, ListTreeIcon } from "lucide-react";
+import { FolderPlusIcon, ListTreeIcon, PenToolIcon } from "lucide-react";
 import { useAtomValue } from "@effect/atom-react";
 import { useRef, useState } from "react";
 
@@ -82,6 +83,7 @@ export function DraftHeroHeadline({
   activeProjectTitle,
 }: DraftHeroHeadlineProps) {
   const gt = useGT();
+  const navigate = useNavigate();
   const projects = useProjects();
   const projectGroupingSettings = useClientSettings(selectProjectGroupingSettings);
   const { environments } = useEnvironments();
@@ -257,7 +259,7 @@ export function DraftHeroHeadline({
       ) : (
         <h1 className="w-full text-center font-normal text-2xl text-foreground tracking-tight sm:text-3xl">
           {isScratchDraft ? (
-            <T>What should we work on?</T>
+            <T>What shall we build or create today?</T>
           ) : canChooseProject ? (
             <T>
               <Var>{projectSelector}</Var> to start
@@ -267,11 +269,24 @@ export function DraftHeroHeadline({
           )}
         </h1>
       )}
-      {scratchWorkspaceRoot === null ? null : (
-        <p className="mt-2 flex h-6 w-full items-center justify-center text-sm">
-          {isScratchDraft ? projectSelector : orStartWithoutProject}
-        </p>
-      )}
+      <p className="mt-1.5 text-center text-sm text-muted-foreground">
+        <T>Software, landing pages, and marketing apps in one workspace.</T>
+      </p>
+      <div className="mt-2 flex min-h-6 w-full flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm">
+        {scratchWorkspaceRoot === null ? null : (
+          <span>{isScratchDraft ? projectSelector : orStartWithoutProject}</span>
+        )}
+        <InlineButton
+          tone="muted"
+          className="pointer-events-auto"
+          onClick={() => void navigate({ href: "/canvas" })}
+        >
+          <span className="inline-flex items-center gap-1">
+            <PenToolIcon aria-hidden className="size-3.5" />
+            <T>Open Infinite Canvas</T>
+          </span>
+        </InlineButton>
+      </div>
       {groupName === null || !sendsToGroup ? null : (
         <p className="mt-2 flex max-w-full items-center justify-center gap-1.5 text-muted-foreground text-sm">
           <ListTreeIcon aria-hidden className="size-4 shrink-0" />

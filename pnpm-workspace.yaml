@@ -359,6 +359,13 @@ peerDependencyRules:
     "ws@7>utf-8-validate": "6"
     # blume 2.2.7 pins oxc-transform-react 0.145 beside a plugin-react that asks for 0.152+.
     "@vitejs/plugin-react>oxc-transform-react": "0.145"
+    # @excalidraw/excalidraw 0.18 bundles @radix-ui/react-tabs 1.0.x whose peer range caps at React 18.
+    "@excalidraw/excalidraw>@radix-ui/*>react": "19"
+    "@excalidraw/excalidraw>@radix-ui/*>react-dom": "19"
+    "@radix-ui/react-tabs>@radix-ui/*>react": "19"
+    "@radix-ui/react-tabs>@radix-ui/*>react-dom": "19"
+    "@radix-ui/*>react": "19"
+    "@radix-ui/*>react-dom": "19"
 
 # pnpm 12 links agent skills that dependencies ship into .claude/skills once
 # approved. We curate our own skills, so deny these to keep installs quiet.

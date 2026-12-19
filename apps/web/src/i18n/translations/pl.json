@@ -7463,6 +7463,12 @@
   "cb786d50180baabf": "Otwórz użycie",
   "43bf8f748f083289": "Przejdź do następnego obszaru workspace",
   "b67bb846c01caafa": "Przejdź do poprzedniego obszaru workspace",
+  "f8cd8b3194c28317": "Open Infinite Canvas",
+  "613e80c11311da49": "Sketch campaigns, wireframes, or architecture and send to chat",
+  "b5e72dac5cdb7a92": "Switch to Advanced Mode",
+  "46980949c82fdd83": "Switch to Simple Mode",
+  "bca3bb5e5f17387e": "Reveal Git branches, worktrees, diffs, terminal, and developer controls",
+  "09917a281d6232b6": "Return to a calm workspace focused on conversations, projects, and canvas",
   "534ca1f3a56c84db": "Otwórz ustawienia",
   "61baf378ec5ec79b": "Odepnij projekt",
   "518bcedca1107e81": "Przypnij projekt",
@@ -8130,7 +8136,14 @@
   "ae659281075cedc6": "Brak podłączonego komputera",
   "3ad17519c118edf8": "Włącz go ponownie lub podłącz inny komputer.",
   "1fa714c0c7855545": "Twoi agenci działają na Twoim komputerze.",
-  "5ba39b13f1bfe4f5": "Twoi agenci działają na Twoim komputerze. Najpierw uruchom T3 Code tam.",
+  "8ea532e2871c8917": [
+    "Your agents run on your computer. Start ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " there first."
+  ],
   "0e2f68b7c6915c72": "Otwórz Środowiska",
   "6b4bbecf3df324fa": "Ponów logowanie",
   "83be7aade7ff6360": "Zalogowano",
@@ -8208,11 +8221,12 @@
   "fc7b51a6f2a86236": "Wybierz wątek do kontynuacji",
   "7543807a82fa9ccd": "Wybierz istniejący wątek lub utwórz nowy, aby zacząć.",
   "bbf9419b8e6f5802": "Strona główna",
-  "1077226a93f293de": "Dodaj projekt, aby rozpocząć swój pierwszy wątek.",
-  "816f1f01719edfb5": "Dodaj projekt albo zacznij bez projektu.",
-  "c5b11890aa7f406f": "Nad czym mamy popracować?",
+  "806eb91b4006366e": "Add a project to start your first conversation, or sketch ideas on the Infinite Canvas.",
+  "a8e62066f70d6bc4": "Add a project, start a quick conversation, or sketch ideas on the Infinite Canvas.",
+  "5105b48b1ed01c97": "Build software and marketing apps with Cora Codes",
   "01059eb93804de5a": "Dodaj projekt",
   "dd2ac2de2ccbf08b": "Zacznij bez projektu",
+  "675f22c1ebfee748": "Open Infinite Canvas",
   "b811b5f23bd8c714": ["Uprawnienia dla ", ["label"], " uległy zmianie"],
   "84e3d9146dd3e79f": "To połączenie nadal używa starych uprawnień, więc niektóre działania mogą już być niedostępne. Sparuj ponownie, używając nowego linku z potrzebnymi uprawnieniami.",
   "0456cc6a5159b7f9": "Otwórz Udostępnianie i dostęp",
@@ -9298,7 +9312,11 @@
           [
             "term",
             "select",
-            { "cr": "change requesty", "mr": "merge requesty", "other": "pull requesty" }
+            {
+              "cr": "change requesty",
+              "mr": "merge requesty",
+              "other": "pull requesty"
+            }
           ]
         ],
         "many": [
@@ -9307,7 +9325,11 @@
           [
             "term",
             "select",
-            { "cr": "change requestów", "mr": "merge requestów", "other": "pull requestów" }
+            {
+              "cr": "change requestów",
+              "mr": "merge requestów",
+              "other": "pull requestów"
+            }
           ]
         ],
         "one": [
@@ -9316,7 +9338,11 @@
           [
             "term",
             "select",
-            { "cr": "change request", "mr": "merge request", "other": "pull request" }
+            {
+              "cr": "change request",
+              "mr": "merge request",
+              "other": "pull request"
+            }
           ]
         ],
         "other": [
@@ -9325,7 +9351,11 @@
           [
             "term",
             "select",
-            { "cr": "change requesta", "mr": "merge requesta", "other": "pull requesta" }
+            {
+              "cr": "change requesta",
+              "mr": "merge requesta",
+              "other": "pull requesta"
+            }
           ]
         ]
       }
@@ -10359,6 +10389,34 @@
   "984c25ffcae69300": "Dodaj backend",
   "08570ee0982df89d": "Parowanie...",
   "3bbae7c96b6cbfc3": "Otwórz aplikację",
+  "7774f749089b49a6": "Main board",
+  "e09e4e33b4b5c2f6": ["Board ", ["number"]],
+  "d5be41d1948f0def": [["name"], " (copy)"],
+  "7f7dfc619847b852": "Board exported",
+  "fdfd5a60863e5d32": "The .excalidraw file was saved to your device.",
+  "15b99754fae8c190": "Could not export board",
+  "4700e3c921f1f403": "Please try again in a moment.",
+  "4b7a6055f0862100": "Invalid file",
+  "f2369154a0caa70f": "Select an .excalidraw or JSON file exported from a board.",
+  "a045775ae6a3057b": "Board imported",
+  "79b897d1c084352e": "The file elements were loaded into the current board.",
+  "89fdca4bedee3705": "Board is empty",
+  "49edbf649612bdef": "Add elements or apply a template before sending to chat.",
+  "00169f03745c767f": "Summary copied to clipboard",
+  "465cc79c0bc4fae2": "Open or create a project to send the board directly into a conversation.",
+  "1d60fa1815023704": "Board ready in chat",
+  "65b71031ca8e3c62": "Structured summary and board image attached to the draft.",
+  "b0780f5393998cab": "Structured board summary added to the draft.",
+  "56d5b46f1c40db23": "Could not send board to chat",
+  "cc6c19caaa542f88": "Try again or export the board manually.",
+  "040d590f076e91c7": "Select board",
+  "4f1888687fd03d81": "Apply template",
+  "2721e1c9387a916f": "Import .excalidraw or JSON file",
+  "e97ae4ebd2fc8dca": "Import board",
+  "ad70c0b59f03df00": "Export board as .excalidraw",
+  "8bf30a50300fce20": "Export board",
+  "640263075659974c": "e.g. Q3 Campaign or API Architecture",
+  "deef44354b4933f0": "Board name",
   "4ece402ab42212cd": [["seconds"], "s"],
   "8e4c1631604e90ae": [["minutes"], "m ", ["seconds"], "s"],
   "bd43ef78050fc7b2": [["hours"], "h ", ["minutes"], "m"],
@@ -10817,6 +10875,7 @@
   "4c363d865e9f082e": "Wybierz projekt",
   "348af08b0abfeedd": "Dodaj projekt",
   "1bbfd30a652f7e0f": "albo zacznij bez projektu",
+  "195828e2f891abab": "What shall we build or create today?",
   "f003a9f95602d5f5": [
     {
       "i": 1,
@@ -10825,6 +10884,7 @@
     " aby rozpocząć"
   ],
   "99c183d2407cd36d": "Dodaj projekt, aby rozpocząć",
+  "802ad2122f2fc420": "Software, landing pages, and marketing apps in one workspace.",
   "90f531e74be9f1ea": ["Co mamy zbudować w ", ["project"], "?"],
   "e89f7d6b263386e0": "Co mamy zbudować?",
   "2c283e575bd29741": "Multimedia",
@@ -11397,7 +11457,13 @@
   "0a390286be34ef82": "Zapisywanie",
   "aa48b4d278b7fae5": "Edytowanie w kompozytorze",
   "49414ffb9aed57ab": "Usuń z kolejki",
-  "de5c52c3f47ff209": "Wysłane przez T3 Code",
+  "0382861f045492b5": [
+    "Sent by ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "ded43a280aed9f20": "Otwórz wątek",
   "7635dd64bbbe10ec": "Otwórz automatyzację",
   "6f0e108a57a89d78": "Pull requesty niedostępne",
@@ -13038,6 +13104,38 @@
   "923433741e1c10a2": "Połączono",
   "55deb73d09aefc3a": "Oczekiwanie na zatwierdzenie…",
   "54749e4dbf685fcb": "Ponowne łączenie…",
+  "26b18aa862eed7a1": "Starter templates",
+  "384e61702f5d00db": "Starter template category",
+  "b3606372195a4a04": "Marketing & Content",
+  "181c701753312502": "Software & Product",
+  "1eb5af3e6f05d3d8": "Start from a recipe",
+  "2dbffd4208d55198": "Marketing & Content",
+  "88bf208d67dbcb6e": "Software & Product",
+  "1fa1acf0d082b069": "Switch to Advanced mode to reveal Git branches, worktrees, diffs, terminal drawers, and developer controls.",
+  "8deee6d5754dd0fc": "Switch to Simple mode for a calmer workspace focused on conversations, projects, and the Infinite Canvas.",
+  "356d3ab378b9bd2f": "Workspace mode",
+  "517c95ae3012a4f3": "Simple mode",
+  "2c82925d9b8982bd": "Advanced mode",
+  "50bf14fb47e8ecdb": "Switch to Advanced mode",
+  "8dc15eae86975d5f": "Show Git, terminal, diffs, and developer controls",
+  "c7268657d52acb99": "Simple",
+  "b2ce136bc749499a": "Advanced",
+  "95177358e339d94e": "Campaign Landing Page",
+  "99148b0e911ef083": "Hero, benefits, social proof, FAQ, and CTA with Cora tokens.",
+  "cca1e1565f9ff518": "Event or Launch Page",
+  "6bb5c5455a298464": "Countdown timer, schedule, speakers, and registration form.",
+  "4a03610cdb539f74": "Interactive Quiz or Calculator",
+  "0af1adc041dd8245": "Lead-gen interactive web app with personalized results.",
+  "d54ff66dc22ea84f": "Copy & Email Sequence",
+  "254209e8b333f8fc": "Campaign messaging, subject lines, and follow-up variations.",
+  "b70d6dcb56e5d604": "Build a New Feature",
+  "f43a10bbeb30f131": "Explore the codebase, align on a minimal plan, and ship.",
+  "1006427834522eea": "Fix a Bug",
+  "e33308ae7875a8fa": "Find the root cause, apply a targeted fix, and verify.",
+  "68c1272af2c19afa": "Dashboard or Internal Tool",
+  "acfefffd5dd34f26": "Clean operational UI with filters, metrics, and actions.",
+  "4719e3e20041e9b5": "Sketch on Infinite Canvas",
+  "93c4be1e313527d0": "Draw flows, wireframes, or campaigns first and send to chat.",
   "98d972592024c01a": "Nie udało się otworzyć linku",
   "66c2203e8ec53f5e": "Nie udało się dodać backendu",
   "54012076139dd46f": "Nie udało się dodać backendu.",
@@ -14340,7 +14438,7 @@
   ],
   "7f07dbeb56cf7789": ["Nie udało się ponownie sprawdzić projektów. ", ["error"]],
   "37594e7aadec2c39": "Telefon",
-  "a561dea696a57dbd": "Aplikacja T3 Code na iPhone'a i Androida",
+  "b21722a4e28b58e1": [["appName"], " app for iPhone and Android"],
   "d555ef79e7e50037": "Sprawdź T3 Connect",
   "13cf23e550bff7c3": "T3 Connect jest włączone, ale aplikacja nie może uzyskać dostępu do tego komputera.",
   "2a87380f9cfca8b4": "Zalogowano. Udostępnij ten komputer, aby aplikacja miała do niego dostęp.",
@@ -14414,17 +14512,21 @@
   ],
   "e91952ce5869d80c": "teraz",
   "216ab7514aea1d61": "Rozpocznij bez agenta",
-  "3ea437f214bc0c1d": "Wstecz",
-  "b089e0792d542bed": [
-    "T3 Code zbiera pseudonimowe dane o użytkowaniu produktu, aby ulepszać aplikację. Jak z tego zrezygnować, opisuje",
+  "ba2d4953896f0c8f": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " collects pseudonymous product usage data to improve the app. To opt out, see the",
     " ",
     {
       "t": "a",
-      "i": 1,
-      "c": "polityka prywatności"
+      "i": 2,
+      "c": "privacy policy"
     },
     "."
   ],
+  "3ea437f214bc0c1d": "Wstecz",
   "b33f35083757b42c": [
     "Zobacz",
     " ",
@@ -14448,13 +14550,17 @@
   "41c978af6006ea19": "Więcej agentów w rejestrze ACP",
   "2e2db5059c528f47": "Przeglądaj",
   "53d6f3510e1d2505": "Zaimportuj swoje projekty",
-  "01c6bbc1f4d6794d": [
-    "T3 Code może odczytać historię sesji ",
+  "9a104df0a71d6dd8": [
     {
       "i": 1,
       "v": "v"
     },
-    ", aby znaleźć foldery, w których pracowano, oraz ich zdalne repozytoria git."
+    " can read your ",
+    {
+      "i": 2,
+      "v": "v"
+    },
+    " session history to find the folders you worked in, and their git remotes."
   ],
   "f38cfff76578bff1": "Znajdź moje projekty",
   "1c90379ba4454864": "Pokaż też moje statystyki użycia z tych agentów, co może odczytać ich dane logowania w celu sprawdzenia limitów",
@@ -14474,7 +14580,14 @@
     },
     " "
   ],
-  "0070a15f6b693068": "Korzystaj z T3 Code na telefonie",
+  "2a0e8bdb1deae127": [
+    "Use ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " on your phone"
+  ],
   "37c66042ce1906da": "Zeskanuj telefonem, aby pobrać aplikację.",
   "1b4364ef89b07f35": "Nie udało się sprawdzić T3 Connect.",
   "7b10d40dd15938e5": "Twój telefon ma dostęp do tego komputera. Zaloguj się do aplikacji tym samym kontem.",
@@ -14758,7 +14871,17 @@
   "ec4bf0bce12d6b9c": "Podlinkowywanie...",
   "3e42814d5a07cf27": "Podlinkuj",
   "2fa87a620c5db1e0": "Podlinkuj pull requesta",
-  "d623762e04508b76": [{ "i": 1, "v": "v" }, " chce scalić do ", { "i": 2, "v": "v" }],
+  "d623762e04508b76": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " chce scalić do ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
   "0c29d9cc83d6b7a4": "Nie udało się zapisać dostępu opiekuna",
   "0132728080519974": [
     "Nie udało się skopiować linku do ",
@@ -16604,7 +16727,14 @@
   "90084d8fffa782d8": "Powiązane przez Ciebie",
   "d7ed527e069220cf": "Utworzone z tego wątku",
   "8f6d43742110dd63": "Powiązane przez agenta",
-  "a3d03da7c8b9912e": ["powiązano", " ", { "i": 1, "v": "v" }],
+  "a3d03da7c8b9912e": [
+    "powiązano",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "3b86a20ad2f01d95": "Znalezione w stacku",
   "edd5611a96a67013": "Odrzucone",
   "3d6039f3e56f6448": "Oczekiwanie na stan hosta",
@@ -17380,7 +17510,12 @@
     [
       "count",
       "plural",
-      { "few": "sekundy", "many": "sekund", "one": "sekunda", "other": "sekundy" }
+      {
+        "few": "sekundy",
+        "many": "sekund",
+        "one": "sekunda",
+        "other": "sekundy"
+      }
     ]
   ],
   "ec045fc4902f8611": "Interwał sprawdzania stanu dostawcy",
@@ -19872,6 +20007,13 @@
   "5970e844f127f37f": "Usuń pobrane środowisko uruchomieniowe",
   "b539d9ac22f1d10e": "Ponów sprawdzanie statusu konfiguracji",
   "47707c446d5d4f6b": "Pomiń na razie",
+  "851f15eec2ea8e4e": [
+    "Welcome to ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "b745d481a18e6108": "Wył.",
   "66767f7dc1521327": "Odczyt pull requestów",
   "37db37a785bc7fb1": "Odczyt i działanie",
@@ -20756,9 +20898,17 @@
   ],
   "f21837892a7c1322": "Zobacz swoje agenty, zaimportuj projekty i skonfiguruj telefon.",
   "4caaafb5bd6e5556": "Informacje prawne",
-  "3f03f3e80b3c8c28": "Jak postępujemy z Twoimi danymi, w tym z pseudonimowymi danymi o użytkowaniu produktu, które zbiera T3 Code.",
+  "2868b79717e9fee4": [
+    "How we handle your data, including the pseudonymous product usage data ",
+    ["appName"],
+    " collects."
+  ],
   "839480a750be0623": ["Jak przetwarzamy Twoje dane. ", ["telemetryOff"]],
-  "54519fa37a8ba2b2": "Uwagi o zależnościach, zasobach i opcjonalnych narzędziach używanych przez T3 Code.",
+  "99c700648a053a4c": [
+    "Notices for dependencies, assets, and optional tools used by ",
+    ["appName"],
+    "."
+  ],
   "e39a57514be028e9": "Przegląd",
   "7c0512387c3a42ea": "Stable",
   "3476687eaa175b32": "Nightly",
@@ -21408,7 +21558,6 @@
   "2cc1ee6977e4b43a": "Zatwierdź aplikację na GitHubie, aby dokończyć logowanie.",
   "7979a498bb621ce5": "Znacznie wyższy limit zapytań API GitHuba niż token osobisty lub login gh.",
   "f3884f4e29e50718": "Zaloguj się przez GitHub",
-  "edf393ff951b533a": "Witamy w T3 Code",
   "f932a5c20cca3fa7": "Zaloguj się poniżej, aby w pełni korzystać z aplikacji",
   "4ce0ed431793c08c": "Zaloguj się przez Google",
   "ac1c9d60f51adb0b": "Zaloguj się przez e-mail",
@@ -23002,7 +23151,60 @@
   "5d79960ab601b701": "Wybierz skrót",
   "2fbd421139ce3c29": "Wstecz",
   "c4828c33d09ed09c": "Do przodu",
-  "18600b36873c0a35": "Strona główna T3 Code",
+  "ee498957461a5a6f": "Cora Codes home",
+  "1bc96aba23a20bed": "Sketch campaigns, wireframes, or architecture and send them to chat",
+  "5d91cd90b9e540d0": "Infinite Canvas",
+  "cf86056830090047": "Project boards",
+  "13b33e7fc71c922c": "New board",
+  "d2c629c1879416ce": "Rename board",
+  "9af48eaa88679e8f": "Duplicate board",
+  "82ca7350b9a1d084": "Delete board",
+  "dea37fcbda2c004c": "Apply template",
+  "61ae02c03ac4225d": "Marketing & Product",
+  "54650ae6b5c1e34c": "Engineering",
+  "02c0c32f6e0d056a": [
+    "Send selection (",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    ")"
+  ],
+  "6e2f137773ee6418": "Send to Chat",
+  "4dbfb05a6ac9aba5": "Choose a clear name to organize your flows and ideas in this project.",
+  "65c39fd4e457feca": "Save name",
+  "d5cbab1e229a1f80": "Marketing Campaign",
+  "73a669f6a5c3a39a": "Goal, Persona, Message, Channels, Landing Page, and KPIs",
+  "95bc904b7f2aadf7": "Landing Page Wireframe",
+  "853f7d36f04f513f": "Desktop layout with Hero, Benefits, Social Proof, FAQ, and CTA",
+  "335a2809b776f83c": "Software Architecture",
+  "8f0327f0db2fde88": "Frontend/Web, API, Database, and External Integrations",
+  "8344e977d4e07501": "Blank Board",
+  "ba23c9ad14f4fa8e": "Start freely on an empty canvas",
+  "730f2df393e9c0ce": "Marketing Campaign Plan",
+  "79bbfc32361fe069": "1. Goal\nMain objective, deadline,\nand expected outcome",
+  "575973001458aafe": "2. Audience / Persona\nWho we want to reach,\npain points, and needs",
+  "fe8faf087e64d490": "3. Core Message\nValue proposition, hook,\nand tone of voice",
+  "ee23cdb0d10ef55d": "4. Channels\nInstagram, LinkedIn, Email,\nPaid Media, and Partners",
+  "c50f5ab63e236091": "5. Landing Page\nHero, benefits, social\nproof, and lead form",
+  "6d3dddacf4247bde": "6. KPIs\nCTR, conversion rate, CAC,\nand qualified lead target",
+  "525a222c6107960e": "Distribution",
+  "f0e3b9493be4bd03": "Cora Logo   |   Benefits   •   How it works   •   FAQ   |   [ Get started ]",
+  "6675f7a315bcadce": "HERO\nClear, direct main headline\nSubtitle explaining the value in one sentence\n[ Primary CTA ]   [ Watch demo ]",
+  "04ba15b27b809da0": "Benefit 1\nPractical gain\nfor the customer",
+  "231af9bf383b672d": "Benefit 2\nWhat sets Cora\napart",
+  "bf602710c3be5a25": "Benefit 3\nMeasurable result\nwith zero friction",
+  "10eeddc0b5f7b9d5": "SOCIAL PROOF\nReal testimonials • Customer metrics • Trust badges",
+  "763fe12701626aa4": "OFFER & FAQ\nKey questions, guarantee,\nand plan details",
+  "cf83539a5567ad10": "FINAL CTA\nReady to get started?\n[ Create free account ]",
+  "1b2c5659efa345f8": "Desktop Wireframe - Landing Page",
+  "35647db5b52f9a03": "Frontend / Web\nReact UI, forms, state,\nand user flows",
+  "94dcb86c971083e3": "API / Services\nBusiness logic, auth,\nand endpoints",
+  "d4dcf53037daee64": "Database\nCore entities, indexes,\nand persistence",
+  "9150b90b28a7b999": "External Integrations\nWebhooks, email,\npayments, and APIs",
+  "5bdc4bbf809e55aa": "Requirements & Decisions\nPermissions, performance, observability, and edge cases",
+  "f486e973eeae95da": "Queries",
+  "0a03aee5a90c3c98": "Events",
   "aba2fe3ecdb4e1ed": [
     [
       "count",
@@ -23118,14 +23320,21 @@
   "1a6b9a352e22522d": "Wybudź grupę",
   "4f6d4b853f5e7adc": "Odłóż grupę",
   "67f766e89d72d0c8": "Rozgrupuj wątki",
+  "4a88c6d88276e26d": "New conversation",
+  "7495b633db187d26": ["New conversation (", ["shortcut"], ")"],
   "fff4e0dabbb7668d": "Nowy wątek w grupie",
   "3054a3b9fe618eeb": ["W grupie ", ["name"]],
   "689aaab6a2ebc383": ["Nowy wątek (", ["shortcut"], ")"],
+  "277bc1340ee578b4": ["New conversation in current project: Shift+click (", ["shortcut"], ")"],
+  "603cc910bbd29857": "New conversation in current project: Shift+click",
   "ec7b0cdfbad3781b": "Ostatnie wyszukiwania",
   "864ca44018ff0359": "Wyczyść historię wyszukiwania",
+  "ac3fc443ffe4a882": "Clear conversation search",
   "fb3e47fd490abb12": "Wyczyść wyszukiwanie wątków",
   "dc86c8aff6df73a3": ["Nowy wątek w bieżącym projekcie: Shift+klik (", ["shortcut"], ")"],
   "632c589328065f7f": "Nowy wątek w bieżącym projekcie: Shift+klik",
+  "56a8fc0981a1239d": "Search chats",
+  "f9b51d4ca6b54567": "Search conversations",
   "0470729a34dd357e": [
     "Zajmuje ",
     ["usage"],
@@ -24968,7 +25177,7 @@
   "a7ed9f047a895afc": "Pomijaj bloki kodu podczas czytania",
   "c4bc14284dfb850e": "Podgląd",
   "327315889483ee44": "Odtwórz krótką próbkę z użyciem wybranego dostawcy mowy.",
-  "184c28e16922152d": "To jest T3 Code. Odpowiedź Twojego agenta jest gotowa do przeczytania na głos.",
+  "9c042269f1e3c497": ["This is ", ["appName"], ". Your agent’s response is ready to read aloud."],
   "95be9183d2878d55": "Zatrzymaj podgląd",
   "92d17671e6a4dff8": "Odtwórz podgląd",
   "3b7e02db063aee0c": [
@@ -25379,8 +25588,21 @@
   "a0a40e4f3b7652dd": [["label"], ": wpisy"],
   "6bfbb7478e35f0f6": "słownik",
   "08af79b31299d04c": [
-    { "i": 1, "v": "v" },
-    { "t": "span", "i": 2, "c": [" przez ", { "i": 3, "v": "v" }] }
+    {
+      "i": 1,
+      "v": "v"
+    },
+    {
+      "t": "span",
+      "i": 2,
+      "c": [
+        " przez ",
+        {
+          "i": 3,
+          "v": "v"
+        }
+      ]
+    }
   ],
   "1d39176684bf17b3": "Nie udało się wstawić instrukcji umiejętności. Wybierz kompletny, czytelny lokalny plik umiejętności.",
   "215ec8bfe5df602c": "Nadal trwa wstawianie instrukcji umiejętności do tej wiadomości.",
